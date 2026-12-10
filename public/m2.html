@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Legal Navigation · NSAG</title>
-<meta name="description" content="NSAG M2 — AI Legal Navigation. Algorithmic risk assessment tools now influence bail, sentencing, and parole for approximately two-thirds of the US popu...">
+<meta name="description" content="NSAG M2 examines how criminal justice institutions explain, review and correct decisions informed by algorithmic risk assessment.">
 <link rel="canonical" href="https://nsag-site.vercel.app/m2">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234D45A8'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='600' fill='white' text-anchor='middle'>N</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@ p+p{margin-top:0.75rem;}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
 .card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.5rem;}
 footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size:0.85rem;margin-top:0;}
-.fi{max-width:1100px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;}
+.fi{max-width:1100px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1.5fr 1fr 2fr 1fr;gap:2rem;}
 .fb{font-family:'Syne',sans-serif;font-weight:700;color:white;font-size:1rem;letter-spacing:0.08em;margin-bottom:0.5rem;}
 .ft{font-size:0.78rem;max-width:260px;line-height:1.6;margin-bottom:1rem;}
 .fl h2{font-family:'Syne',sans-serif;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:0.75rem;}
@@ -47,7 +47,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .fl a:hover{color:white;}
 .fbot{border-top:1px solid rgba(255,255,255,0.1);margin-top:2rem;padding-top:1.5rem;text-align:center;font-size:0.75rem;max-width:1100px;margin:2rem auto 0;padding:1.5rem 2rem 0;}
 @media(max-width:900px){.nl{display:none;}.grid-2,.grid-3{grid-template-columns:1fr;}.fi{grid-template-columns:1fr 1fr;}}
-@media(max-width:600px){.fi{grid-template-columns:1fr;}}
+.dimensions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;}
+.module-footer{grid-column:span 2;}
+.module-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem;}
+@media(max-width:600px){.fi,.dimensions-grid{grid-template-columns:minmax(0,1fr);}.module-footer{grid-column:auto;}}
+@media(max-width:420px){.module-footer-grid{grid-template-columns:minmax(0,1fr);}}
 
 .dropdown{position:relative;display:inline-block;}
 .dropdown-trigger{color:var(--muted);font-size:0.875rem;font-weight:500;cursor:pointer;}
@@ -55,7 +59,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .dropdown-menu{display:none;position:absolute;top:110%;left:0;background:var(--white);
   border:1px solid var(--border);border-radius:6px;padding:0.4rem 0;min-width:240px;
   z-index:300;box-shadow:0 4px 16px rgba(0,0,0,0.12);}
-.dropdown:hover .dropdown-menu{display:block;}
+.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block;}
 .dropdown-menu a{display:block;padding:0.45rem 1rem;color:var(--muted);font-size:0.8rem;
   font-family:'Syne',sans-serif;border-bottom:1px solid var(--border);}
 .dropdown-menu a:last-child{border-bottom:none;}
@@ -75,7 +79,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .skip-nav{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--nsag);color:white;padding:0.5rem 1.25rem;border-radius:0 0 6px 6px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;z-index:9999;text-decoration:none;}.skip-nav:focus{top:0;}
 </style>
 <meta property="og:title" content="AI Legal Navigation · NSAG">
-<meta property="og:description" content="NSAG M2 — AI Legal Navigation. Algorithmic risk assessment tools now influence bail, sentencing, and parole for approximately two-thirds of the US popu...">
+<meta property="og:description" content="NSAG M2 examines how criminal justice institutions explain, review and correct decisions informed by algorithmic risk assessment.">
 <meta property="og:image" content="https://nsag-site.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -149,14 +153,15 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     <span style="color:var(--text);font-weight:600;">M2 · AI Legal Navigation</span>
   </div>
 </div>
-<section id="main-content" style="background:#1E3651;color:white;padding:4.5rem 0 3.5rem;">
+<main id="main-content" tabindex="-1">
+<section style="background:#1E3651;color:white;padding:4.5rem 0 3.5rem;">
   <div class="wrap">
     <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
       <span style="font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;background:rgba(0,0,0,0.28);color:white;padding:0.3rem 0.7rem;border-radius:3px;">M2</span>
       <span style="font-family:'Syne',sans-serif;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.75;">Legal & Justice</span>
     </div>
     <h1 style="font-size:clamp(2rem,4vw,3.5rem);color:white;max-width:800px;margin-bottom:1.25rem;">AI Legal Navigation</h1>
-    <p style="max-width:700px;opacity:0.87;font-size:1.05rem;">Algorithmic risk assessment tools now influence bail, sentencing, and parole for approximately two-thirds of the US population. Most of the people affected don't know these tools are used. Most institutions using them have no independent evaluation of their performance.</p>
+    <p style="max-width:700px;opacity:0.87;font-size:1.05rem;">Some criminal justice institutions use algorithmic risk assessments to inform decisions about pretrial release, sentencing, and parole. This module asks what those institutions should explain to affected people and how they should handle review, correction, and human oversight.</p>
     <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
       <a href="/assessment-status" target="_blank" rel="noopener noreferrer" style="background:white;color:#1E3651;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">View Assessment Status →</a>
       <a href="#evidence" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">See the Evidence</a>
@@ -168,7 +173,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
   <div class="wrap" style="max-width:860px;">
     <div class="slabel">The Governance Problem</div>
     <h2>Why This Module Exists</h2>
-    <p style="font-size:1rem;color:var(--text);line-height:1.8;">Risk assessment algorithms are sold as objective replacements for subjective judicial bias. The evidence does not support this framing. Dressel and Farid (2018) demonstrated that COMPAS performs no better than untrained lay prediction while producing racial disparities in false-positive rates. Berk et al. (2024) showed that the bias originates in the training data — arrest records encoding decades of racially disparate policing — making technical corrections insufficient. The governance response is to build the institutional infrastructure that makes these tools accountable.</p>
+    <p style="font-size:1rem;color:var(--text);line-height:1.8;">A statistical risk score is not a neutral substitute for judgment. In a comparison using one dataset, Dressel and Farid (2018) found that a group of people without criminal justice expertise matched or slightly exceeded COMPAS on overall accuracy, while both produced different error rates for Black and white defendants. Berk et al. (2024) reported that a technical intervention improved some fairness measures in one setting. That result does not resolve which measures should govern a decision or how an institution should let someone question an error.</p>
   </div>
 </section>
 
@@ -181,28 +186,28 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
           <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text);">Dressel & Farid (2018)</span>
           <div style="display:flex;gap:0.75rem;align-items:center;flex-shrink:0;">
             <span style="font-family:'Syne',sans-serif;font-size:0.72rem;color:var(--muted);">Science Advances</span>
-            <a href="https://doi.org/10.1126/sciadv.aao5580" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#1E3651;">DOI →</a>
+            <a href="https://doi.org/10.1126/sciadv.aao5580" aria-label="DOI for Dressel and Farid (2018) (opens in a new tab)" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#1E3651;">DOI →</a>
           </div>
         </div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">COMPAS accuracy 65.2% vs. lay prediction 67.0%. Black defendants flagged as high-risk at 2× the false-positive rate of white defendants.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">In this dataset, COMPAS accuracy was 65.2%, compared with 67.0% for aggregated lay predictions in the condition without race information. COMPAS false-positive rates were 40.4% for Black defendants and 25.4% for white defendants.</p>
       </div>      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-left:4px solid #1E3651;">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap;">
           <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text);">Berk et al. (2024)</span>
           <div style="display:flex;gap:0.75rem;align-items:center;flex-shrink:0;">
             <span style="font-family:'Syne',sans-serif;font-size:0.72rem;color:var(--muted);">Sociological Methods & Research</span>
-            <a href="https://doi.org/10.1177/00491241231155883" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#1E3651;">DOI →</a>
+            <a href="https://doi.org/10.1177/00491241231155883" aria-label="DOI for Berk and colleagues (2024) (opens in a new tab)" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#1E3651;">DOI →</a>
           </div>
         </div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">The bias-in-bias-out problem. Training data encodes racially disparate policing. Technical corrections cannot solve data-origin bias.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">The authors tested a counterfactual adjustment using data from one U.S. metropolitan area and reported improvement on some fairness measures. The study does not establish that the adjustment will work in other settings.</p>
       </div>      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-left:4px solid #1E3651;">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap;">
           <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text);">Chouldechova (2017)</span>
           <div style="display:flex;gap:0.75rem;align-items:center;flex-shrink:0;">
             <span style="font-family:'Syne',sans-serif;font-size:0.72rem;color:var(--muted);">Big Data</span>
-            <a href="https://doi.org/10.1089/big.2016.0047" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#1E3651;">DOI →</a>
+            <a href="https://doi.org/10.1089/big.2016.0047" aria-label="DOI for Chouldechova (2017) (opens in a new tab)" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#1E3651;">DOI →</a>
           </div>
         </div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">Formal proof: calibration and equal false-positive rates cannot simultaneously hold when base rates differ across groups.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">The paper shows why several commonly used fairness criteria cannot all be satisfied when recidivism prevalence differs across groups.</p>
       </div>    </div>
   </div>
 </section>
@@ -212,7 +217,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     <div class="slabel">Six Governance Dimensions</div>
     <h2>What the Assessment Measures</h2>
     <p style="color:var(--muted);margin-bottom:1.5rem;">The prototype organizes reflection across six proposed governance dimensions. It does not produce a validated institutional score, audit, accreditation, or certification.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">      <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;display:flex;align-items:center;gap:0.875rem;">
+    <div class="dimensions-grid">      <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;display:flex;align-items:center;gap:0.875rem;">
         <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:white;background:#1E3651;min-width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
         <span style="font-size:0.9rem;color:var(--text);">AI Tool Transparency & Explainability</span>
       </div>      <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;display:flex;align-items:center;gap:0.875rem;">
@@ -231,6 +236,15 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
         <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:white;background:#1E3651;min-width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">6</span>
         <span style="font-size:0.9rem;color:var(--text);">Community Input & Governance Structures</span>
       </div>    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="decision-handoff">
+  <div class="wrap" style="max-width:860px;">
+    <div class="slabel">An applied design principle</div>
+    <h2 id="decision-handoff">Give people a way to act on what they learn</h2>
+    <p>Notice is useful when a person can tell what changed, see what is still uncertain, and find someone responsible for the next step. In a creative production workflow, for example, a team could record whether AI altered an asset, surface an unanswered permission question, and name who can review it before the asset moves forward.</p>
+    <p style="color:var(--muted);">This example illustrates a design principle outside the module’s criminal justice scope. A record of AI use is not proof of permission, and neither the example nor the module provides a clearance decision.</p>
   </div>
 </section>
 
@@ -253,7 +267,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
         <div class="slabel">Who Should Prioritize This Module</div>
         <h3>Built for These Institutions &mdash; and the People Inside Them</h3>
         <p style="font-size:0.9rem;color:var(--muted);line-height:1.8;">Court innovation offices · Legal aid tech teams · Public defender AI tool governance · Access-to-justice organizations · Bar association AI policy committees</p>
-        <p style="font-size:0.9rem;color:var(--nsag);line-height:1.8;margin-top:0.75rem;font-weight:500;">And anyone a risk score is run on. Most people scored by these tools never know. If a decision about your bail, sentence, or parole runs through an algorithm, this governance is your recourse.</p>
+        <p style="font-size:0.9rem;color:var(--nsag);line-height:1.8;margin-top:0.75rem;font-weight:500;">Also intended for people whose case may be affected by a risk score and people supporting them. The module describes what institutions can do to improve notice and review. It does not provide case-specific legal advice or a way to challenge a decision.</p>
       </div>
       <div>
         <div class="slabel">Related Modules</div>
@@ -286,8 +300,9 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     </div>
   </div>
 </section>
+</main>
 <footer>
-  <div class="fi" style="grid-template-columns:1.5fr 1fr 2fr 1fr;">
+  <div class="fi">
     <div>
       <div class="fb">NSAG</div>
       <div class="ft">The advisory practice for nervous-system-aware institutional design and governance. Fifteen modules. Evidence-based. Built to make institutional effects on people measurable and intentional.</div>
@@ -302,9 +317,9 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
       <a href="/framework">Framework Foundation</a>
       <a href="/experience">Your Experience</a>
     </div>
-    <div class="fl" style="grid-column:span 2;">
+    <div class="fl module-footer">
       <h2>Modules — All 15</h2>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;">
+      <div class="module-footer-grid">
         <div>
           <div style="font-family:'Syne',sans-serif;font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.8);margin:0.5rem 0 0.25rem;">Legal &amp; Justice</div>
           <a href="/m1">M1 · Trauma-Informed Legal Space</a>
