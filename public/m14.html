@@ -52,6 +52,10 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
 .mobile-nav-close{position:fixed;top:1.25rem;right:1.5rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text);z-index:201;}
 @media(max-width:900px){.hamburger{display:block;}}
 .skip-nav{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--nsag);color:white;padding:0.5rem 1.25rem;border-radius:0 0 6px 6px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;z-index:9999;text-decoration:none;}.skip-nav:focus{top:0;}
+#evidence,#dimensions{scroll-margin-block-start:7rem}
+.module-preview-note{font-size:.9rem;max-width:48rem;margin-top:1rem}
+.module-preview-note a{color:white;text-decoration:underline;text-underline-offset:.16em}
+.module-reading a:focus-visible,.module-preview-note a:focus-visible{outline:3px solid white;outline-offset:3px}
 </style>
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -128,10 +132,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
     </div>
     <h1 style="font-size:clamp(1.9rem,4vw,3rem);color:white;max-width:780px;margin-bottom:1.25rem;">Space Governance and Interplanetary Jurisdiction</h1>
     <p style="max-width:680px;opacity:0.88;font-size:1.05rem;margin-bottom:2rem;">The 1967 Outer Space Treaty addresses assistance to astronauts and state responsibility for national space activities. It does not prescribe a detailed onboard process for contested medical decisions, crew autonomy or internal escalation. M14 examines those design questions within existing legal and mission-specific obligations. See <a href="https://treaties.un.org/doc/Publication/UNTS/volume%20610/volume-610-I-8843-English.pdf">Outer Space Treaty Articles V and VI</a>.</p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="/assessment-status" style="background:white;color:#1D2951;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Review Assessment Status &rarr;</a>
-      <a href="#evidence" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">See the Evidence</a>
+    <div class="module-reading" role="group" aria-label="Read this module" style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#evidence" style="background:white;color:#1D2951;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Read the research</a>
+      <a href="#dimensions" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">See the proposed dimensions</a>
     </div>
+    <p class="module-preview-note"><strong>Assessment collection is paused.</strong> This public outline does not accept responses or issue a score. <a href="/assessment-status">Check assessment availability</a>.</p>
   </div>
 </section>
 
@@ -143,10 +148,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
   </div>
 </section>
 
-<section class="alt" id="evidence">
+<section class="alt" id="evidence" tabindex="-1" aria-labelledby="research-heading">
   <div class="wrap" style="max-width:860px;">
     <div class="slabel">Evidence Base</div>
-    <h2>The Research Foundation</h2>
+    <h2 id="research-heading">The Research Foundation</h2>
+    <p style="margin-top:.45rem;">For more context and links to the cited research, <a href="/evidence#sources-m14" style="text-decoration:underline;">see the M14 source notes</a>.</p>
     <div style="display:grid;gap:1rem;margin-top:1.5rem;">
       <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-left:4px solid #1D2951;">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap;">
@@ -184,11 +190,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
   </div>
 </section>
 
-<section>
+<section id="dimensions" tabindex="-1" aria-labelledby="dimensions-heading">
   <div class="wrap" style="max-width:860px;">
-    <div class="slabel">Six Governance Dimensions</div>
-    <h2>What the Assessment Measures</h2>
-    <p style="color:var(--muted);margin-bottom:1.5rem;">The prototype organizes reflection across six proposed governance dimensions. It does not produce a validated institutional score, audit, accreditation, or certification.</p>
+    <div class="slabel">Governance dimensions</div>
+    <h2 id="dimensions-heading">Six proposed dimensions for review</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">Use these dimensions as questions for reading and discussing the topic. This page does not carry out a validated assessment or issue a finding, accreditation or certification.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
       <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;display:flex;align-items:center;gap:0.875rem;">
         <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:white;background:#1D2951;min-width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
@@ -309,10 +315,10 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
 
 <section style="background:#1D2951;color:white;padding:3rem 0;text-align:center;">
   <div class="wrap">
-    <h2 style="color:white;margin-bottom:1rem;">Review the M14 assessment prototype.</h2>
-    <p style="opacity:0.85;max-width:600px;margin:0 auto 2rem;">The assessment interaction is paused. Review the published scope, limitations, and human-supervised delivery boundary.</p>
+    <h2 style="color:white;margin-bottom:1rem;">What is available now?</h2>
+    <p style="opacity:0.85;max-width:600px;margin:0 auto 2rem;">The module and its source notes are free to read. Assessment collection is paused. No score, institutional finding or emailed report is issued from this page.</p>
     <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="/assessment-status" style="background:white;color:#1D2951;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Review Assessment Status</a>
+      <a href="/assessment-status" style="background:white;color:#1D2951;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Open the operations matrix</a>
       <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener noreferrer" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Book a Discovery Call</a>
     </div>
   </div>

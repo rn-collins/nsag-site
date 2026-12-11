@@ -73,6 +73,10 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .mobile-nav-close{position:fixed;top:1.25rem;right:1.5rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text);z-index:201;}
 @media(max-width:900px){.hamburger{display:block;}}
 .skip-nav{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--nsag);color:white;padding:0.5rem 1.25rem;border-radius:0 0 6px 6px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;z-index:9999;text-decoration:none;}.skip-nav:focus{top:0;}
+#evidence,#dimensions{scroll-margin-block-start:7rem}
+.module-preview-note{font-size:.9rem;max-width:48rem;margin-top:1rem}
+.module-preview-note a{color:white;text-decoration:underline;text-underline-offset:.16em}
+.module-reading a:focus-visible,.module-preview-note a:focus-visible{outline:3px solid white;outline-offset:3px}
 </style>
 <meta property="og:title" content="Psychedelic Harm Reduction · NSAG">
 <meta property="og:description" content="An educational scope on oversight, consent and accountability in research and services involving psychedelic-assisted therapy.">
@@ -157,10 +161,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
     </div>
     <h1 style="font-size:clamp(2rem,4vw,3.5rem);color:white;max-width:800px;margin-bottom:1.25rem;">Psychedelic Harm Reduction</h1>
     <p style="max-width:700px;opacity:0.87;font-size:1.05rem;">Research on psychedelic-assisted therapy raises questions about oversight, consent and accountability. This module examines those institutional questions without offering a treatment protocol.</p>
-    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="/assessment-status" target="_blank" rel="noopener noreferrer" style="background:white;color:#125143;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">View Assessment Status →</a>
-      <a href="#evidence" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">See the Evidence</a>
+    <div class="module-reading" role="group" aria-label="Read this module" style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#evidence" style="background:white;color:#125143;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Read the research</a>
+      <a href="#dimensions" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">See the proposed dimensions</a>
     </div>
+    <p class="module-preview-note"><strong>Assessment collection is paused.</strong> This public outline does not accept responses or issue a score. <a href="/assessment-status">Check assessment availability</a>.</p>
   </div>
 </section>
 
@@ -172,10 +177,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   </div>
 </section>
 
-<section class="alt" id="evidence">
+<section class="alt" id="evidence" tabindex="-1" aria-labelledby="research-heading">
   <div class="wrap" style="max-width:860px;">
     <div class="slabel">Evidence Base</div>
-    <h2>The Research Foundation</h2>
+    <h2 id="research-heading">The Research Foundation</h2>
+    <p style="margin-top:.45rem;">For more context and links to the cited research, <a href="/evidence#sources-m3" style="text-decoration:underline;">see the M3 source notes</a>.</p>
     <div style="display:grid;gap:1rem;margin-top:1.5rem;">      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-left:4px solid #125143;">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap;">
           <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text);">Johnson, Richards & Griffiths (2008)</span>
@@ -207,11 +213,11 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   </div>
 </section>
 
-<section>
+<section id="dimensions" tabindex="-1" aria-labelledby="dimensions-heading">
   <div class="wrap" style="max-width:860px;">
-    <div class="slabel">Six Governance Dimensions</div>
-    <h2>What the Assessment Measures</h2>
-    <p style="color:var(--muted);margin-bottom:1.5rem;">The prototype organizes reflection across six proposed governance dimensions. It does not produce a validated institutional score, audit, accreditation, or certification.</p>
+    <div class="slabel">Governance dimensions</div>
+    <h2 id="dimensions-heading">Six proposed dimensions for review</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">Use these dimensions as questions for reading and discussing the topic. This page does not carry out a validated assessment or issue a finding, accreditation or certification.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">      <div style="background:var(--white);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem;display:flex;align-items:center;gap:0.875rem;">
         <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;color:white;background:#125143;min-width:1.75rem;height:1.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
         <span style="font-size:0.9rem;color:var(--text);">Participant Screening Protocols</span>
@@ -290,10 +296,10 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 </section>
 <section style="background:#125143;color:white;padding:3rem 0;text-align:center;">
   <div class="wrap">
-    <h2 style="color:white;margin-bottom:1rem;">Review the M3 assessment prototype.</h2>
-    <p style="opacity:0.85;max-width:600px;margin:0 auto 2rem;">Review the module scope and proposed dimensions. The assessment remains an educational prototype; no email report or institutional finding is active.</p>
+    <h2 style="color:white;margin-bottom:1rem;">What is available now?</h2>
+    <p style="opacity:0.85;max-width:600px;margin:0 auto 2rem;">The module and its source notes are free to read. Assessment collection is paused. No score, institutional finding or emailed report is issued from this page.</p>
     <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="/assessment-status" target="_blank" rel="noopener noreferrer" style="background:white;color:#125143;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">View Assessment Status →</a>
+      <a href="/assessment-status" style="background:white;color:#125143;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Open the operations matrix</a>
       <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener noreferrer" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.875rem 2rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">Book a Discovery Call</a>
     </div>
   </div>
