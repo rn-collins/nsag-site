@@ -73,6 +73,12 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .mobile-nav-close{position:fixed;top:1.25rem;right:1.5rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text);z-index:201;}
 @media(max-width:900px){.hamburger{display:block;}}
 .skip-nav{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--nsag);color:white;padding:0.5rem 1.25rem;border-radius:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.85rem;font-weight:600;z-index:9999;text-decoration:none;}.skip-nav:focus{top:0;}
+.ev-jump{margin:0 0 1.5rem;border-block:1px solid var(--border);padding:.5rem 0}
+.ev-jump summary{cursor:pointer;font-weight:700;padding:.4rem}
+.ev-jump ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.2rem .8rem;list-style:none;margin:.4rem 0 .8rem;padding:0}
+.ev-jump li a{display:inline-block;padding:.25rem .4rem;text-decoration:underline;overflow-wrap:anywhere}
+.ev-section{scroll-margin-top:7rem}
+.ev-section:target{outline:2px solid var(--nsag);outline-offset:.25rem}
 </style>
 <meta property="og:title" content="Evidence Library · NSAG">
 <meta property="og:description" content="Primary peer-reviewed sources across all 15 NSAG governance modules. APA citations with DOI hyperlinks. Filterable by module and sector.">
@@ -157,13 +163,31 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 
 <section>
   <div class="wrap">
-    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem;">
-      <button onclick="filterEvidence('all',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--nsag);background:var(--nsag);color:white;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn active">All Modules</button>
-      <button onclick="filterEvidence('legal',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn">Legal & Justice</button>
-      <button onclick="filterEvidence('healthcare',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn">Healthcare & Clinical</button>
-      <button onclick="filterEvidence('civic',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn">Civic & Built Environment</button>
-      <button onclick="filterEvidence('space',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn">Space & Extreme Environments</button>
-    </div>    <div class="ev-section" data-sector="legal" style="margin-bottom:2.5rem;">
+    <details class="ev-jump"><summary>Jump to a module’s sources</summary>
+    <ul>
+<li><a href="#sources-m1">M1 · Trauma-Informed Legal Space</a></li>
+<li><a href="#sources-m2">M2 · AI Legal Navigation</a></li>
+<li><a href="#sources-m3">M3 · Psychedelic Harm Reduction</a></li>
+<li><a href="#sources-m4">M4 · Cannabis Public Health Infrastructure</a></li>
+<li><a href="#sources-m5">M5 · Biophilic Civic Infrastructure</a></li>
+<li><a href="#sources-m6">M6 · Ethical Civic Sponsorship</a></li>
+<li><a href="#sources-m7">M7 · Conscious Cities</a></li>
+<li><a href="#sources-m8">M8 · Burnout Recovery Infrastructure</a></li>
+<li><a href="#sources-m9">M9 · Cannabis Healthcare Visibility</a></li>
+<li><a href="#sources-m10">M10 · Healthcare Built Environment</a></li>
+<li><a href="#sources-m11">M11 · Medical Technology &amp; Evidence Standards</a></li>
+<li><a href="#sources-m12">M12 · Nervous-System-Aware Education Systems</a></li>
+<li><a href="#sources-m13">M13 · Traditional &amp; Complementary Medicine Governance</a></li>
+<li><a href="#sources-m14">M14 · Space Governance and Interplanetary Jurisdiction</a></li>
+<li><a href="#sources-m15">M15 · Isolation, Confinement &amp; Extreme Environments</a></li>
+    </ul></details>
+    <div role="group" aria-label="Filter source notes by topic" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem;">
+      <button onclick="filterEvidence('all',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--nsag);background:var(--nsag);color:white;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn active" aria-pressed="true">All Modules</button>
+      <button onclick="filterEvidence('legal',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Legal & Justice</button>
+      <button onclick="filterEvidence('healthcare',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Healthcare & Clinical</button>
+      <button onclick="filterEvidence('civic',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Civic & Built Environment</button>
+      <button onclick="filterEvidence('space',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Space & Extreme Environments</button>
+    </div>    <div class="ev-section" id="sources-m1" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M1</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m1" style="color:var(--text);">Trauma-Informed Legal Space</a></h2>
@@ -197,7 +221,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Substance Abuse and Mental Health Services Administration. (2014). <i>SAMHSA's Concept of Trauma and Guidance for a Trauma-Informed Approach</i> (HHS Publication No. SMA 14-4884). SAMHSA.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The Four R's (Realize, Recognize, Respond, Resist re-traumatization) and six key principles of trauma-informed practice. Foundational framework document.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="legal" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m2" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M2</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m2" style="color:var(--text);">AI Legal Navigation</a></h2>
@@ -231,7 +255,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lin, Z. J., Jung, J., Goel, S., & Skeem, J. (2020). The limits of human predictions of recidivism. <i>Science Advances, 6</i>(7), eaaz0652.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Algorithms outperform untrained humans on 3 of 4 datasets. An important counterpoint for a complete understanding of the evidence base.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m3" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M3</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m3" style="color:var(--text);">Psychedelic Harm Reduction Governance</a></h2>
@@ -258,7 +282,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Carhart-Harris, R., et al. (2021). Trial of psilocybin versus escitalopram for depression. <i>New England Journal of Medicine, 384</i>(15), 1402–1411.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A six-week trial of 59 adults found no statistically significant difference on its primary depression outcome. No serious adverse events were observed in either trial group. A small trial does not establish general safety.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m4" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M4</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m4" style="color:var(--text);">Cannabis Public Health Infrastructure</a></h2>
@@ -285,7 +309,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">VanDolah, H. J., Bauer, B. A., & Mauck, K. F. (2019). Clinicians' guide to cannabidiol and hemp oils. <i>Mayo Clinic Proceedings, 94</i>(9), 1840–1851.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">This review discusses cannabidiol products, including potential medication interactions. It does not establish the same risk across all cannabis products, doses or patients.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="civic" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m5" tabindex="-1" data-sector="civic" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2E5A28;padding:0.3rem 0.7rem;border-radius:0;">M5</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m5" style="color:var(--text);">Biophilic Civic Infrastructure</a></h2>
@@ -319,7 +343,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Razani, N., et al. (2018). Effect of park prescriptions with and without group visits to parks on stress reduction. <i>PLOS ONE, 13</i>(2), e0192921.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A small randomized study compared two forms of a park prescription program. It did not compare a park prescription with no prescription.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="legal" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m6" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M6</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m6" style="color:var(--text);">Ethical Civic Sponsorship</a></h2>
@@ -346,7 +370,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., & Bero, L. (2017). Industry sponsorship and research outcome. <i>Cochrane Database of Systematic Reviews, 2</i>, MR000033.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Cochrane systematic review. Industry-sponsored drug and device studies more likely to have favorable outcomes and conclusions.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="civic" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m7" tabindex="-1" data-sector="civic" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2E5A28;padding:0.3rem 0.7rem;border-radius:0;">M7</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m7" style="color:var(--text);">Conscious Cities</a></h2>
@@ -373,7 +397,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Münzel, T., Gori, T., Babisch, W., & Basner, M. (2014). Cardiovascular effects of environmental noise exposure. <i>European Heart Journal, 35</i>(13), 829–836.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The review discusses links between environmental noise and cardiovascular outcomes, including possible pathways through disrupted sleep and stress responses.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m8" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M8</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m8" style="color:var(--text);">Burnout Recovery Infrastructure</a></h2>
@@ -400,7 +424,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Thomas Craig, K. J., et al. (2021). The burden of the digital environment. <i>Journal of the American Medical Informatics Association, 28</i>(5), 985–997.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A review of 38 studies reported that 68% found improvements in burnout or related measures after organization-directed efforts addressing the digital work environment. Measures and designs varied.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m9" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M9</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m9" style="color:var(--text);">Cannabis Healthcare Visibility</a></h2>
@@ -434,7 +458,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Beiler, D., et al. (2024). Medical marijuana documentation practices in patient EHRs. <i>JMIR Formative Research, 8</i>(1), e65957.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Within one six-field electronic record template, completion ranged from 93.6% for certifying condition to 30.8% for dosage. These are two fields in the same template, not a comparison with unstructured documentation.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m10" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M10</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m10" style="color:var(--text);">Healthcare Built Environment</a></h2>
@@ -461,7 +485,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Münzel, T., Gori, T., Babisch, W., & Basner, M. (2014). Cardiovascular effects of environmental noise. <i>European Heart Journal, 35</i>(13), 829–836.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A review of evidence on cardiovascular outcomes and environmental noise, not a source for one mandatory sound limit across healthcare and confined settings.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m11" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M11</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m11" style="color:var(--text);">Medical Technology & Evidence Standards</a></h2>
@@ -495,7 +519,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Daneshjou, R., et al. (2022). Disparities in dermatology AI performance. <i>Science Advances, 8</i>(31), eabq6147.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">AI dermatology tools underperform on darker-skin tones. Demographic performance disparities are systematic across contexts.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="civic" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m12" tabindex="-1" data-sector="civic" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2E5A28;padding:0.3rem 0.7rem;border-radius:0;">M12</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m12" style="color:var(--text);">Nervous-System-Aware Education Systems</a></h2>
@@ -529,7 +553,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
           <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many causes of death in adults. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The ACE survey found graded associations between reported childhood adversity and adult health outcomes. It cannot establish the effects of a classroom design or policy.</p>
         </div>      </div>
-    </div>    <div class="ev-section" data-sector="healthcare" style="margin-bottom:2.5rem;">
+    </div>    <div class="ev-section" id="sources-m13" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M13</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m13" style="color:var(--text);">Traditional & CAM Governance</a></h2>
@@ -563,7 +587,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   <div class="wrap">
 
     <!-- M14 -->
-    <div class="ev-section" data-sector="space" style="margin-bottom:2.5rem;">
+    <div class="ev-section" id="sources-m14" tabindex="-1" data-sector="space" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1D2951;padding:0.3rem 0.7rem;border-radius:0;">M14</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m14" style="color:var(--text);">Space Governance and Interplanetary Jurisdiction</a></h2>
@@ -605,7 +629,7 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
     </div>
 
     <!-- M15 -->
-    <div class="ev-section" data-sector="space" style="margin-bottom:2.5rem;">
+    <div class="ev-section" id="sources-m15" tabindex="-1" data-sector="space" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2B4066;padding:0.3rem 0.7rem;border-radius:0;">M15</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m15" style="color:var(--text);">Isolation, Confinement, and Extreme Environment Governance</a></h2>
@@ -652,9 +676,9 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 <section class="alt" style="padding:3rem 0;text-align:center;">
   <div class="wrap">
     <h2 style="margin-bottom:1rem;">Use the evidence. Build the governance.</h2>
-    <p style="color:var(--muted);max-width:600px;margin:0 auto 2rem;">Every source in this library has a governance implication. The NSAG Brief synthesizes them into practitioner-ready summaries. The framework foundation shows how they operationalize into tier criteria. The assessments help you apply them to your institution.</p>
+    <p style="color:var(--muted);max-width:600px;margin:0 auto 2rem;">Follow a citation to see what the source found, or read the framework for how NSAG uses research to inform its proposed criteria. Assessment collection is paused.</p>
     <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-      <a href="/brief" style="background:var(--nsag);color:white;padding:0.875rem 2rem;border-radius:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;">Subscribe to NSAG Brief</a>
+      <a href="/brief" style="background:var(--nsag);color:white;padding:0.875rem 2rem;border-radius:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;">Read about the NSAG Brief</a>
       <a href="/framework" style="border:1.5px solid var(--nsag);color:var(--nsag);padding:0.875rem 2rem;border-radius:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;">Framework Foundation</a>
     </div>
   </div>
@@ -662,12 +686,38 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 
 <script>
 function filterEvidence(sector, btn) {
-  document.querySelectorAll('.ev-btn').forEach(b => { b.style.background='transparent'; b.style.color='var(--muted)'; b.style.borderColor='var(--border)'; });
-  btn.style.background='var(--nsag)'; btn.style.color='white'; btn.style.borderColor='var(--nsag)';
-  document.querySelectorAll('.ev-section').forEach(s => {
-    s.style.display = (sector === 'all' || s.dataset.sector === sector) ? 'block' : 'none';
+  document.querySelectorAll('.ev-btn').forEach(b => {
+    const chosen = b === btn;
+    b.setAttribute('aria-pressed', String(chosen));
+    b.style.background = chosen ? 'var(--nsag)' : 'transparent';
+    b.style.color = chosen ? 'white' : 'var(--muted)';
+    b.style.borderColor = chosen ? 'var(--nsag)' : 'var(--border)';
+  });
+  document.querySelectorAll('.ev-section').forEach(group => {
+    group.style.display = (sector === 'all' || group.dataset.sector === sector) ? '' : 'none';
   });
 }
+function revealEvidenceTarget(hash) {
+  if (!/^#sources-m(?:[1-9]|1[0-5])$/.test(hash)) return null;
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return null;
+  if (target.style.display === 'none') {
+    filterEvidence('all', document.querySelector('.ev-btn'));
+    return target;
+  }
+  return null;
+}
+document.querySelector('.ev-jump').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#sources-m"]');
+  if (link) revealEvidenceTarget(link.hash);
+});
+window.addEventListener('hashchange', () => {
+  const target = revealEvidenceTarget(location.hash);
+  if (target) {
+    target.focus({preventScroll:true});
+    target.scrollIntoView();
+  }
+});
 </script>
 </main>
 <footer>
