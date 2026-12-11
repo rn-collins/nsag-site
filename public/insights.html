@@ -84,7 +84,8 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <noscript><style>@media(max-width:900px){.ni{flex-wrap:wrap}.nl{display:flex!important;flex-wrap:wrap;gap:.5rem 1.1rem;width:100%;padding-top:.6rem}.hamburger{display:none!important}}</style></noscript>
-<link rel="stylesheet" href="/nsag-hub.css"></head>
+<link rel="stylesheet" href="/nsag-hub.css"><link rel="stylesheet" href="/site-accessibility.css">
+</head>
 <body>
 <a href="#main-content" class="skip-nav">Skip to main content</a>
 <nav>
@@ -118,11 +119,11 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
       <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" class="no" target="_blank" rel="noopener">Book a Discovery Call</a>
       <a href="/#modules" class="nc">Browse the modules</a>
     </div>
-    <button class="hamburger" onclick="openMobileNav()" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
+    <button class="hamburger" aria-controls="mobile-nav" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-modal="true">
-  <button class="mobile-nav-close" onclick="this.closest('.mobile-nav').classList.remove('open');document.getElementById('hamburger-btn').setAttribute('aria-expanded','false');" aria-label="Close navigation menu">&times;</button>
+  <button class="mobile-nav-close" aria-label="Close navigation menu">&times;</button>
   <a href="/about">About</a>
   <a href="/#modules">Modules</a>
   <a href="/framework">Framework</a>
@@ -134,9 +135,8 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener">Book a Discovery Call</a>
   <a href="/#modules">Browse the modules</a>
 </div>
-<script>
-function openMobileNav(){document.getElementById('mobile-nav').classList.add('open');document.getElementById('hamburger-btn').setAttribute('aria-expanded','true');}
-</script>
+<script src="/site-accessibility.js" defer></script>
+<main id="main-content" tabindex="-1">
 <div style="background:var(--white);border-bottom:1px solid var(--border);padding:0.5rem 0;">
   <div class="wrap" style="display:flex;align-items:center;gap:0.4rem;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.75rem;color:var(--muted);">
     <a href="/" style="color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:0.3rem;">
@@ -147,7 +147,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     <span style="color:var(--text);font-weight:600;">Insights</span>
   </div>
 </div>
-<section id="main-content" style="background:var(--nsag);color:white;padding:4rem 0 3rem;">
+<section style="background:var(--nsag);color:white;padding:4rem 0 3rem;">
   <div class="wrap">
     <div class="slabel" style="color:#EEEEF4;">Governance Insights</div>
     <h1 style="font-size:clamp(2rem,4vw,3.5rem);color:white;max-width:700px;margin-bottom:1rem;">What institutions are getting wrong. What they could get right.</h1>
@@ -224,11 +224,11 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
       <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M2 · AI Legal Navigation</span>
       <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;color:var(--muted);letter-spacing:0.05em;">Governance Problem Spotlight</span>
     </div>
-    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:var(--text);margin-bottom:1.25rem;line-height:1.3;">The bail hearing algorithm in this jurisdiction performs no better than chance. And it is wrong twice as often for Black defendants.</h2>
+    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:var(--text);margin-bottom:1.25rem;line-height:1.3;">In one dataset, COMPAS and pooled lay judgments were close on accuracy. False-positive rates differed by race.</h2>
     <div style="background:rgba(77,69,168,0.06);border-left:3px solid var(--nsag);padding:0.875rem 1.25rem;border-radius:0;margin-bottom:1.75rem;">
       <p style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.82rem;color:var(--text);line-height:1.6;">COMPAS accuracy: 65.2% vs. untrained lay prediction: 67.0%. Black defendants incorrectly flagged as high-risk at approximately 2× the rate of white defendants. (Dressel & Farid, 2018 — Science Advances)</p>
     </div>
-    <div style="font-size:0.97rem;color:var(--text);line-height:1.8;"><p style="margin-bottom:1rem;">Dressel and Farid published in Science Advances in 2018 what remains the most consequential empirical finding in algorithmic legal governance: COMPAS, the risk assessment algorithm used in bail, sentencing, and parole decisions across numerous US jurisdictions, achieved a predictive accuracy of 65.2%. Amazon Mechanical Turk workers given a 168-word description of each defendant achieved 67.0%. A two-feature linear model matched COMPAS's 137-feature model in performance. The algorithm performed no better than chance while producing racial disparities in false-positive rates: Black defendants were incorrectly flagged as high-risk at approximately twice the rate of white defendants.</p><p style="margin-bottom:1rem;">Berk et al. (2024) evaluated a counterfactual adjustment using arraignment data from one U.S. metropolitan area and reported improvement on some group fairness measures. The result does not establish the cause of the COMPAS disparities in a separate study, the fairness of any individual decision, or the performance of the adjustment in another jurisdiction. An institution still needs to examine how its own records were produced and how its decisions can be reviewed.</p><p style="margin-bottom:1rem;">Chouldechova (2017) proved formally that some fairness goals cannot simultaneously be achieved when base rates differ across groups. The governance response to this mathematical reality is transparency, human override authority, and community accountability, since better algorithms alone cannot resolve it.</p><p style="margin-bottom:1rem;">The governance failure in most jurisdictions using algorithmic risk assessment is the absence of the governance infrastructure that makes the tool accountable: independent demographic impact assessment for the specific jurisdiction's population, human override protocols that do not coerce deference, plain-language notification to affected individuals, and community authority over adoption and discontinuation decisions.</p>    </div>
+    <div style="font-size:0.97rem;color:var(--text);line-height:1.8;"><p style="margin-bottom:1rem;">Dressel and Farid published in Science Advances in 2018 a comparison in which COMPAS was 65.2% accurate and pooled lay predictions in the no-race condition were 67.0% accurate. COMPAS false-positive rates were 40.4% for Black defendants and 25.4% for white defendants in the reported sample. The false-positive gap is not an overall error-rate comparison, and the accuracy numbers are not chance performance. A two-feature linear model performed similarly in the study. See <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777393/">Dressel and Farid, Table 1</a>.</p><p style="margin-bottom:1rem;">Berk et al. (2024) evaluated a counterfactual adjustment using arraignment data from one U.S. metropolitan area and reported improvement on some group fairness measures. The result does not establish the cause of the COMPAS disparities in a separate study, the fairness of any individual decision, or the performance of the adjustment in another jurisdiction. An institution still needs to examine how its own records were produced and how its decisions can be reviewed.</p><p style="margin-bottom:1rem;">Chouldechova (2017) proved formally that some fairness goals cannot simultaneously be achieved when base rates differ across groups. The governance response to this mathematical reality is transparency, human override authority, and community accountability, since better algorithms alone cannot resolve it.</p><p style="margin-bottom:1rem;">The governance failure in most jurisdictions using algorithmic risk assessment is the absence of the governance infrastructure that makes the tool accountable: independent demographic impact assessment for the specific jurisdiction's population, human override protocols that do not coerce deference, plain-language notification to affected individuals, and community authority over adoption and discontinuation decisions.</p>    </div>
     <div style="margin-top:2rem;background:rgba(77,69,168,0.05);border:1px solid rgba(77,69,168,0.2);border-radius:0;padding:1.25rem;">
       <div style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--nsag);margin-bottom:0.5rem;">Governance Implication</div>
       <p style="font-size:0.9rem;color:var(--text);line-height:1.6;">M2 governance requires: independent demographic impact assessment specific to the jurisdiction's population, human override protocols without coercive documentation burden, plain-language notification to affected parties, and community advisory authority over adoption and discontinuation.</p>
@@ -267,15 +267,15 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
       <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1D2951;padding:0.3rem 0.7rem;border-radius:0;">M14 &middot; Space Governance</span>
       <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;color:var(--muted);letter-spacing:0.05em;">Governance Problem Spotlight</span>
     </div>
-    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:var(--text);margin-bottom:1.25rem;line-height:1.3;">The last major space governance treaty was written in 1967 for robotic probes. It does not address the rights of a crew member about 240,000 miles from Earth.</h2>
+    <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);color:var(--text);margin-bottom:1.25rem;line-height:1.3;">The Outer Space Treaty covers astronauts and state responsibility. How should a long-duration crew make contested decisions onboard?</h2>
     <div style="background:rgba(29,41,81,0.06);border-left:3px solid #1D2951;padding:0.875rem 1.25rem;border-radius:0;margin-bottom:1.75rem;">
-      <p style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.82rem;color:var(--text);line-height:1.6;">The Outer Space Treaty (1967) establishes that states bear international responsibility for space activities. It does not define crew rights, medical ethics authority, mission control governance, or institutional accountability for commercial operators. (Treaty on Principles Governing Activities in Outer Space, 610 U.N.T.S. 205)</p>
+      <p style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.82rem;color:var(--text);line-height:1.6;">The 1967 Outer Space Treaty addresses assistance to astronauts (Article V) and state responsibility, authorization and continuing supervision for nongovernmental activity (Article VI). It does not provide a detailed onboard decision procedure. <a href="https://treaties.un.org/doc/Publication/UNTS/volume%20610/volume-610-I-8843-English.pdf">Read the treaty text</a>.</p>
     </div>
     <div style="font-size:0.97rem;color:var(--text);line-height:1.8;">
       <p style="margin-bottom:1rem;">In 1967, the major space-faring nations signed the Outer Space Treaty &mdash; the foundational legal document governing human activity beyond Earth. It establishes that outer space is not subject to national appropriation, that states bear responsibility for their national activities in space whether governmental or commercial, and that astronauts are &ldquo;envoys of mankind.&rdquo; It does not define what rights those envoys hold while on a mission. It does not address who has final medical authority when a crew member requires treatment that mission control opposes. It does not address what governance obligations apply to a commercial operator whose crew sits about 1.3 seconds of signal delay from Earth each way.</p>
-      <p style="margin-bottom:1rem;">Kanas and Manzey (2008), in the most comprehensive review of space psychology and behavioral health in spaceflight, identified interpersonal conflict, communication difficulties with mission control, and inadequate autonomy as the most significant predictors of mission risk in long-duration spaceflight. All three are governance problems. None of the three is addressed by the Outer Space Treaty, the Artemis Accords, or any bilateral space agreement currently in force.</p>
-      <p style="margin-bottom:1rem;">The governance gap is concrete. Stuster&rsquo;s four decades of analog environment research &mdash; Antarctic stations, submarines, polar expeditions &mdash; consistently found that governance structures preserving crew autonomy, providing independent accountability mechanisms, and establishing clear authority boundaries produce significantly better behavioral health outcomes. The evidence for what space governance should look like exists. The governance frameworks implementing it do not.</p>
-      <p style="margin-bottom:1rem;">The Artemis III crew was announced in June 2026. Their mission is scheduled for 2027. The governance infrastructure defining their individual rights in space, the scope of mission control authority over their medical decisions, and the accountability structure for their institutional employer in a commercial space context has not been built.</p>
+      <p style="margin-bottom:1rem;">Kanas and Manzey (2008), in the most comprehensive review of space psychology and behavioral health in spaceflight, identified interpersonal conflict, communication difficulties with mission control, and inadequate autonomy as the most significant predictors of mission risk in long-duration spaceflight. All three are governance problems. These operational questions are distinct from the treaty’s state-level obligations.</p>
+      <p style="margin-bottom:1rem;">The governance gap is concrete. Stuster&rsquo;s four decades of analog environment research &mdash; Antarctic stations, submarines, polar expeditions &mdash; consistently found that governance structures preserving crew autonomy, providing independent accountability mechanisms, and establishing clear authority boundaries produce significantly better behavioral health outcomes. Analog evidence can inform crew-governance designs. It cannot establish their performance in every mission or the absence of other applicable rules.</p>
+      <p style="margin-bottom:1rem;">The Artemis III crew was announced in June 2026. Their mission is scheduled for 2027. The design question here is how mission-specific procedures make onboard authority, recourse and escalation visible.</p>
     </div>
     <div style="margin-top:2rem;background:rgba(29,41,81,0.05);border:1px solid rgba(29,41,81,0.2);border-radius:0;padding:1.25rem;">
       <div style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#1D2951;margin-bottom:0.5rem;">Governance Implication</div>
@@ -327,6 +327,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     </div>
   </div>
 </section>
+</main>
 <footer>
   <div class="fi" style="grid-template-columns:1.5fr 1fr 2fr 1fr;">
     <div>
@@ -385,6 +386,6 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
   </div>
   <div class="fbot">nsag-site.vercel.app · <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" style="color:rgba(255,255,255,0.8);" target="_blank" rel="noopener noreferrer">Book a Discovery Call</a></div>
 <p><a href="https://github.com/rn-collins/nsag-site" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></p></footer>
-<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true})}catch(e){}</script>
+<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(()=>{})}catch(e){}</script>
 </body>
 </html>

@@ -20,16 +20,16 @@
 <meta property="og:image" content="https://nsag-site.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://nsag-site.vercel.app/og-image.png">
-<link rel="stylesheet" href="/nsag-hub.css"></head>
+<link rel="stylesheet" href="/nsag-hub.css"><link rel="stylesheet" href="/site-accessibility.css"></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <header class="nav"><div class="wrap nav__in"><a class="nav__brand" href="/">NSAG</a><nav class="nav__links" aria-label="Primary"><a href="/about">About</a><a href="/#modules">Modules</a><a href="/framework">Framework</a><a href="/advisory">Advisory</a><a href="/ce">CE</a><a href="/applied">Applied</a><a href="/field">Field research</a><a href="/evidence">Resources</a><a href="/assessment-status">Operations matrix</a><a href="/intelligence">Product status</a><a href="/experience">How we work</a></nav></div></header>
-<main id="main">
+<main id="main" tabindex="-1">
 
 <section class="phead"><div class="wrap">
-  <span class="slabel">Privacy notice &middot; reviewed 29 August 2026</span>
-  <h1>One request leaves your browser to NSAG, and it carries a page path.</h1>
-  <p class="lede">This is a reading site. It has no accounts, no forms, no checkout, and nothing to submit. Rather than describe data handling in the abstract, this notice lists what actually happens when you open a page here, read from the site's own source and response headers on 29 August 2026.</p>
+  <span class="slabel">Privacy notice &middot; reviewed December 2026</span>
+  <h1>What this reading site sends and what it does not collect.</h1>
+  <p class="lede">This is a reading site. It has no accounts, no forms, no checkout, and nothing to submit. This notice describes site requests, direct file downloads and what happens if you choose to use an external contact link.</p>
 </div></section>
 
 <section class="section"><div class="wrap">
@@ -38,16 +38,14 @@
   <h2>The one request that leaves</h2>
   <p>On most pages, a single <code>POST</code> is sent to <code>nsag-api.vercel.app/api/pageview</code>. Its entire body is the path of the page you are on &mdash; for example <code>{"path":"/m3"}</code>. It carries no cookie, no identifier, no referrer field, no query string, and nothing you typed. It is sent with <code>keepalive</code> so it does not delay the page, and if it fails it is discarded silently.</p>
   <p>NSAG's servers necessarily see what any web server sees when that request arrives: the originating IP address and the ordinary transport metadata that comes with an HTTP request. That is used for aggregate operational visibility &mdash; whether anyone is reading a page &mdash; and is not used to build a profile of you. There is no advertising tag, no analytics vendor, no A/B testing tool, and no session recorder anywhere on this site.</p>
-  <p>The site's content security policy is served with every page and permits outbound connections only to this origin and to that one endpoint. Framing this site inside another page is refused, plugin and object embedding is disabled, and camera, microphone, and geolocation are switched off by policy header, so no page here can request them.</p>
+  <p>The site's content security policy is served with every page and permits outbound connections only to this origin and to that one endpoint. Same-origin framing and specified RN Collins portfolio domains are permitted by the policy. Other framing is refused. Plugin and object embedding is disabled, and site headers disable camera, microphone and geolocation.</p>
 
   <h2>What is not stored in your browser</h2>
   <p>Nothing. The published pages set no cookies, write nothing to local or session storage, and keep no campaign, referral, or identifier values between visits. This is a property of the code rather than a promise: the served pages contain no cookie or storage calls at all.</p>
   <p>Two typefaces are requested from Google Fonts, which means Google receives a request from your browser when a page loads. That is the only host other than NSAG's own that a page contacts while you read.</p>
 
-  <h2>The one field that accepts anything</h2>
-  <p>Eight pages &mdash; the CE specialty tracks for law, nursing, medicine, pharmacy, social work, psychology, public health, and facilitators &mdash; offer a programme overview PDF and show an <strong>optional</strong> email field beside it. If you type an address there and press the button, that address is sent to <code>nsag-api.vercel.app/api/lead</code> along with which track you asked for and a timestamp. Nothing else is sent, and no cookie or identifier accompanies it. It is used to tell you when accreditation for that track completes.</p>
-  <p><strong>The PDF is not gated, and you should not feel obliged to trade an address for it.</strong> Each of those pages now carries a direct download link that skips the field entirely, and the files are, and always were, plainly reachable under <code>/ce/pdfs/</code>. If you would rather have the overview without giving NSAG anything, take the direct link.</p>
-  <p>That is the only input on the site. There is no <code>&lt;form&gt;</code> element anywhere, no login, and nothing else that accepts typing.</p>
+  <h2>Downloadable overviews</h2>
+  <p>All eight CE specialty pages link directly to their overview PDFs. They do not request or submit an email address. The downloads do not enroll you or confer CE credit.</p>
 
   <h2>What is not accepted anywhere</h2>
   <p>Several NSAG concepts once implied otherwise, so it is worth listing plainly:</p>
@@ -69,13 +67,13 @@
   <h2>Access, correction, and deletion</h2>
   <p>You can read every page on this site without submitting anything, which is the strongest privacy control available and it costs nothing. If you have written to NSAG and want to know what is held, want it corrected, or want it deleted, send RN Collins a message through <a href="https://ownership-platform.vercel.app/contact" target="_blank" rel="noopener">the Connect page</a> (LinkedIn or Instagram direct messages) and say which of the three you want. A request to delete correspondence is honoured without asking you to justify it.</p>
   <p><a class="btn" href="https://ownership-platform.vercel.app/contact">Send a privacy request</a> <a class="btn btn--ghost" href="/intelligence">What is and is not running</a></p>
-  <p class="srcnote">Inventory read from this site's published pages, stylesheet, and live response headers on 29 August 2026. Page counts verified by counting the published HTML files and those containing the page-view call. Previously reviewed 15 August 2026.</p>
+  <p class="srcnote">Inventory reviewed against the published routes, stylesheet and response policy. The CE download workflow and permitted framing origins were rechecked in December 2026. Page counts verified by counting the published HTML files and those containing the page-view call. Previously reviewed 15 August 2026.</p>
 </div></section>
 
 </main>
 <footer>
   <div class="wrap">
-    <p><strong>National Standards Advisory Group</strong> &mdash; Nervous-System-Aware Governance. A body of published work on how institutions act on the people inside them, and human-supervised advisory practice built on it.</p>
+    <p><strong>Neurocognitive Systems Advisory Group</strong> &mdash; Nervous-System-Aware Governance. A body of published work on how institutions act on the people inside them, and human-supervised advisory practice built on it.</p>
     <p>No intelligence subscription, automated report, assessment scoring, certification, accreditation, legal advice, or clinical advice is offered here. Module assessments and the fifteen module prototypes are retired and are not available for use.</p>
     <div class="fnav">
       <a href="/">Home</a><a href="/about">About</a><a href="/framework">Framework</a><a href="/#modules">Modules</a>

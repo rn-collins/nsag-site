@@ -230,8 +230,8 @@ footer { background: #14161A; color: rgba(255,255,255,0.8); padding: 4rem 0 2rem
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://nsag-site.vercel.app/og-image.png">
 <noscript><style>@media(max-width:900px){.ni{flex-wrap:wrap}.nl{display:flex!important;flex-wrap:wrap;gap:.5rem 1.1rem;width:100%;padding-top:.6rem}.hamburger{display:none!important}}</style></noscript>
-<link rel="stylesheet" href="/nsag-hub.css"></head>
-<body>
+<link rel="stylesheet" href="/nsag-hub.css"><link rel="stylesheet" href="/site-accessibility.css"></head>
+<body><a href="#main-content" class="repair-skip">Skip to main content</a>
 
 <nav aria-label="Main navigation">
   <div class="nav-inner">
@@ -282,7 +282,7 @@ footer { background: #14161A; color: rgba(255,255,255,0.8); padding: 4rem 0 2rem
   <a href="/#modules" onclick="closeMobileNav()">Browse the modules</a>
 </div>
 
-<section class="hero">
+<main id="main-content" tabindex="-1"><section class="hero">
   <div class="hero-inner">
     <div class="hero-label">NSAG APPLIED</div>
     <h1>The Framework in Sector-Specific Practice</h1>
@@ -387,6 +387,7 @@ footer { background: #14161A; color: rgba(255,255,255,0.8); padding: 4rem 0 2rem
   </div>
 </section>
 
+</main>
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -443,6 +444,6 @@ document.getElementById('mobile-nav').addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeMobileNav();
 });
 </script>
-<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true})}catch(e){}</script>
+<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(()=>{})}catch(e){}</script>
 </body>
 </html>

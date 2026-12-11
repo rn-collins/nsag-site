@@ -60,7 +60,8 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <noscript><style>@media(max-width:900px){.ni{flex-wrap:wrap}.nl{display:flex!important;flex-wrap:wrap;gap:.5rem 1.1rem;width:100%;padding-top:.6rem}.hamburger{display:none!important}}</style></noscript>
-<link rel="stylesheet" href="/nsag-hub.css"></head>
+<link rel="stylesheet" href="/nsag-hub.css"><link rel="stylesheet" href="/site-accessibility.css">
+</head>
 <body>
 <a href="#main-content" class="skip-nav">Skip to main content</a>
 <nav>
@@ -91,11 +92,11 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
       <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" class="no" target="_blank" rel="noopener noreferrer">Book a Discovery Call</a>
       <a href="/#modules" class="nc">Browse the modules</a>
     </div>
-    <button class="hamburger" onclick="openMobileNav()" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
+    <button class="hamburger" aria-controls="mobile-nav" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-modal="true">
-  <button class="mobile-nav-close" onclick="this.closest('.mobile-nav').classList.remove('open');document.getElementById('hamburger-btn').setAttribute('aria-expanded','false');" aria-label="Close navigation menu">&times;</button>
+  <button class="mobile-nav-close" aria-label="Close navigation menu">&times;</button>
   <a href="/about">About</a>
   <a href="/#modules">Modules</a>
   <a href="/framework">Framework</a>
@@ -104,9 +105,8 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;}
   <a href="/applied">Applied</a><a href="/field">Field Research</a><a href="/evidence">Resources</a>
   <a href="/#modules">Browse the modules</a>
 </div>
-<script>
-function openMobileNav(){document.getElementById('mobile-nav').classList.add('open');document.getElementById('hamburger-btn').setAttribute('aria-expanded','true');}
-</script>
+<script src="/site-accessibility.js" defer></script>
+<main id="main-content" tabindex="-1">
 <div style="background:var(--white);border-bottom:1px solid var(--border);padding:0.5rem 0;">
   <div class="wrap" style="display:flex;align-items:center;gap:0.4rem;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.75rem;color:var(--muted);flex-wrap:wrap;">
     <a href="/" style="color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:0.3rem;">
@@ -122,16 +122,16 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
 <div style="background:#FFF3CD;border-bottom:1px solid #F0C060;padding:0.875rem 0;">
   <div class="wrap" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
     <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.75rem;font-weight:700;color:#5E4310;background:rgba(133,100,4,0.1);padding:0.25rem 0.6rem;border-radius:0;white-space:nowrap;">ENROLLMENT NOT YET OPEN</span>
-    <span style="font-size:0.875rem;color:#5E4310;">Accreditation applications in process across all 7 CE types. <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener noreferrer" style="color:#5E4310;font-weight:600;text-decoration:underline;">Book a discovery call</a> to discuss institutional access or co-accreditation partnerships.</span>
+    <span style="font-size:0.875rem;color:#5E4310;">Curriculum preview. Enrollment is closed and no CE credit is currently offered. <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener noreferrer" style="color:#5E4310;font-weight:600;text-decoration:underline;">Book a discovery call</a> to discuss institutional access or co-accreditation partnerships.</span>
   </div>
 </div>
-<section id="main-content" style="background:#2E2A63;color:white;padding:4.5rem 0 3.5rem;">
+<section style="background:#2E2A63;color:white;padding:4.5rem 0 3.5rem;">
   <div class="wrap">
     <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center;">
       <span style="background:rgba(0,0,0,0.26);color:white;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.75rem;border-radius:0;">CE Specialty Track</span>
       <span style="background:rgba(0,0,0,0.34);color:white;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.75rem;border-radius:0;font-weight:700;">PREREQUISITE: Core CE Program Required</span>
     </div>
-    <h1 style="font-size:clamp(2rem,3.5vw,3rem);color:white;max-width:780px;margin-bottom:1rem;">Affective Neuroscience and Institutional Design: A Governance Framework for Psychologists</h1>
+    <h1 style="font-size:clamp(2rem,3.5vw,3rem);color:white;max-width:780px;margin-bottom:1rem;">Affective Neuroscience and Institutional Design: A Governance Framework for Psychologists</h1><p class="ce-notice">Curriculum preview only. No CE credit is available. Enrollment and any accreditor-specific approval must be confirmed separately.</p>
     <p style="max-width:680px;opacity:0.88;font-size:1rem;margin-bottom:1.75rem;">Immordino-Yang and Damasio (2007) established that physiological threat states suppress the prefrontal cortical access required for learning and emotional regulation. Barrett et al. (2015) measured the consequence: seven built environment parameters explain 16% of the variation in academic progress. This session gives psychologists the governance framework for institutional design consultation grounded in that evidence.</p>
     <div style="display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;">
       <div style="text-align:center;"><div style="font-family:'EB Garamond',ui-serif,'Iowan Old Style',serif;font-size:1.8rem;font-weight:600;">1.0</div><div style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;">Psych-CE Credit Hours</div></div>
@@ -195,7 +195,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     <h2>60-Minute Timed Agenda &middot; Every Session</h2>
     <p style="max-width:700px;color:var(--muted);margin-bottom:1.5rem;">Both sessions in this track follow the same 60-minute structure. Pre-test and post-test are required for credit. The practice application exercise requires an active written or structured response.</p>
     <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:0.875rem;">
+    <div class="table-scroll"><table style="width:100%;border-collapse:collapse;font-size:0.875rem;">
       <thead><tr style="background:#2E2A63;">
         <th style="padding:0.75rem 1rem;text-align:left;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:0.78rem;color:white;white-space:nowrap;">Time</th>
         <th style="padding:0.75rem 1rem;text-align:left;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:0.78rem;color:white;">Duration</th>
@@ -257,7 +257,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
           <td style="padding:0.75rem 1rem;font-weight:600;font-size:0.82rem;color:var(--text);">Post-Test & Certificate</td>
           <td style="padding:0.75rem 1rem;color:var(--muted);font-size:0.82rem;line-height:1.5;">5-question post-test; minimum 80% score required for credit; certificate of completion issued on successful completion</td>
           <td style="padding:0.75rem 1rem;font-size:0.8rem;color:var(--text);font-weight:600;">Yes</td>
-        </tr></tbody></table></div></div></section>
+        </tr></tbody></table></div></div></div></section>
 <section>
   <div class="wrap">
     <div class="slabel">Learning Outcomes</div>
@@ -382,12 +382,9 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
         <p style="opacity:0.85;font-size:0.9rem;">Program description &middot; All learning outcomes &middot; Full 60-minute timed agenda &middot; Accreditation status &middot; No enrollment required.</p>
       </div>
       <div>
-        <div id="dl-form" style="background:rgba(0,0,0,0.26);border-radius:0;padding:1.75rem;">
-          <label for="dl-email" style="display:block;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;font-weight:600;margin-bottom:0.5rem;opacity:0.9;">Your email address (optional)</label>
-          <input type="email" id="dl-email" aria-label="Your email address" placeholder="you@organization.com" autocomplete="email" style="width:100%;padding:0.75rem 1rem;border-radius:0;border:none;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.9rem;margin-bottom:0.75rem;">
-          <button onclick="handleDownload()" style="width:100%;background:white;color:#2E2A63;padding:0.75rem 1rem;border-radius:0;border:none;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;">Download PDF &darr;</button>
-          <div id="dl-msg" style="margin-top:0.6rem;font-size:0.82rem;opacity:0;transition:opacity 0.3s;"></div>
-          <p style="margin:0.85rem 0 0;font-size:0.78rem;line-height:1.5;opacity:0.85;">The overview is not gated. <a href="/ce/pdfs/NSAG_CE_Overview_Psychology.pdf" download style="color:#fff;text-decoration:underline;">Download it directly, without an email address</a>. If you do enter one it is sent to NSAG so we can tell you when accreditation completes, and nothing else &mdash; see the <a href="/privacy" style="color:#fff;text-decoration:underline;">privacy notice</a>.</p>
+        <div class="ce-direct">
+          <a href="/ce/pdfs/NSAG_CE_Overview_Psychology.pdf" download>Download the track overview PDF <span aria-hidden="true">↓</span></a>
+          <p>No email required. This is a curriculum preview, not enrollment or a credit award.</p>
         </div>
         <div style="margin-top:1.25rem;text-align:center;">
           <span style="opacity:0.7;font-size:0.82rem;">or</span>
@@ -397,34 +394,8 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     </div>
   </div>
 </section>
-<script>
-function handleDownload() {
-  var email = document.getElementById('dl-email').value.trim();
-  var msg = document.getElementById('dl-msg');
-  if (!email || !email.includes('@')) {
-    msg.style.color='rgba(255,200,100,1)';
-    msg.textContent='Please enter a valid email address.';
-    msg.style.opacity='1';
-    return;
-  }
-  fetch('https://nsag-api.vercel.app/api/lead', {
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({email:email,source:'ce-track-download',track:'NSAG_CE_Overview_Psychology.pdf',timestamp:new Date().toISOString()})
-  }).catch(function(){});
-  msg.style.color='rgba(200,255,200,1)';
-  msg.textContent='Opening your download...';
-  msg.style.opacity='1';
-  setTimeout(function(){
-    var a=document.createElement('a');
-    a.href='/ce/pdfs/NSAG_CE_Overview_Psychology.pdf';
-    a.download='NSAG_CE_Overview_Psychology.pdf';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  },300);
-}
-</script></div><footer>
+</div></main>
+<footer>
   <div class="fi">
     <div>
       <div class="fb">NSAG</div>
@@ -462,6 +433,6 @@ function handleDownload() {
   <div class="fbot">nsag-site.vercel.app · <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" style="color:rgba(255,255,255,0.8);" target="_blank" rel="noopener noreferrer">Book a Discovery Call</a></div>
 <p><a href="https://github.com/rn-collins/nsag-site" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></p></footer>
 
-<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true})}catch(e){}</script>
+<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(()=>{})}catch(e){}</script>
 </body>
 </html>

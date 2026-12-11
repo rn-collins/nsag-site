@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://nsag-site.vercel.app/og-image.png">
 <meta name="description" content="This NSAG page could not be found. Browse the fifteen governance module scopes or the operations matrix instead.">
 <link rel="stylesheet" href="/nsag-hub.css"></head>
-<body>
+<body><main id="main-content">
   <div class="wrap">
     <div class="mark">N</div>
     <div class="code">404 · Page not found</div>
@@ -41,6 +41,7 @@
       <a href="/#modules" class="btn ghost">Browse the modules</a>
     </div>
   </div>
-<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true})}catch(e){}</script>
+</main>
+<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(()=>{})}catch(e){}</script>
 </body>
 </html>

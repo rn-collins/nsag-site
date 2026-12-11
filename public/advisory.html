@@ -84,7 +84,8 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <noscript><style>@media(max-width:900px){.ni{flex-wrap:wrap}.nl{display:flex!important;flex-wrap:wrap;gap:.5rem 1.1rem;width:100%;padding-top:.6rem}.hamburger{display:none!important}}</style></noscript>
-<link rel="stylesheet" href="/nsag-hub.css"></head>
+<link rel="stylesheet" href="/nsag-hub.css"><link rel="stylesheet" href="/site-accessibility.css">
+</head>
 <body>
 <a href="#main-content" class="skip-nav">Skip to main content</a>
 <nav>
@@ -118,11 +119,11 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
       <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" class="no" target="_blank" rel="noopener">Book a Discovery Call</a>
       <a href="/#modules" class="nc">Browse the modules</a>
     </div>
-    <button class="hamburger" onclick="openMobileNav()" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
+    <button class="hamburger" aria-controls="mobile-nav" aria-label="Open navigation menu" aria-expanded="false" id="hamburger-btn"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Mobile navigation" aria-modal="true">
-  <button class="mobile-nav-close" onclick="this.closest('.mobile-nav').classList.remove('open');document.getElementById('hamburger-btn').setAttribute('aria-expanded','false');" aria-label="Close navigation menu">&times;</button>
+  <button class="mobile-nav-close" aria-label="Close navigation menu">&times;</button>
   <a href="/about">About</a>
   <a href="/#modules">Modules</a>
   <a href="/framework">Framework</a>
@@ -134,9 +135,8 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener">Book a Discovery Call</a>
   <a href="/#modules">Browse the modules</a>
 </div>
-<script>
-function openMobileNav(){document.getElementById('mobile-nav').classList.add('open');document.getElementById('hamburger-btn').setAttribute('aria-expanded','true');}
-</script>
+<script src="/site-accessibility.js" defer></script>
+<main id="main-content" tabindex="-1">
 <div style="background:var(--white);border-bottom:1px solid var(--border);padding:0.5rem 0;">
   <div class="wrap" style="display:flex;align-items:center;gap:0.4rem;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.75rem;color:var(--muted);">
     <a href="/" style="color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:0.3rem;">
@@ -147,7 +147,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     <span style="color:var(--text);font-weight:600;">Advisory</span>
   </div>
 </div>
-<section id="main-content" style="background:var(--nsag);color:white;padding:5rem 0 4rem;">
+<section style="background:var(--nsag);color:white;padding:5rem 0 4rem;">
   <div class="wrap">
     <div class="slabel" style="color:#EEEEF4;">Advisory Engagements</div>
     <h1 style="font-size:clamp(2.2rem,4vw,3.8rem);color:white;max-width:800px;margin-bottom:1.5rem;">What does an institution<br>actually receive?</h1>
@@ -219,7 +219,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
       </div>      <div class="card" style="position:relative;overflow:hidden;">
         <div style="font-family:'EB Garamond',ui-serif,'Iowan Old Style',serif;font-size:2rem;font-weight:600;color:var(--nsag);margin-bottom:0.25rem;">from $5,000</div>
         <div style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;color:var(--muted);">Workshop</div>
-        <p style="font-size:0.9rem;color:var(--text);line-height:1.6;margin-bottom:1rem;">Half-day ($5,000) or full-day ($10,000) session. Module assessments taken in advance. Workshop covers governance findings, action planning, and institutional next steps. Best for leadership teams and governance committees.</p>
+        <p style="font-size:0.9rem;color:var(--text);line-height:1.6;margin-bottom:1rem;">A proposed half-day or full-day format for leadership teams and governance committees. Scope, pricing, availability, preparation and deliverables are confirmed separately. Retired module assessments are not offered or required.</p>
         <p style="font-size:0.8rem;color:var(--nsag);font-style:italic;margin-bottom:1.25rem;">Ideal for kicking off a governance initiative.</p>
         <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" style="display:block;background:var(--nsag);color:white;text-align:center;padding:0.7rem 1rem;border-radius:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.8rem;font-weight:600;" target="_blank" rel="noopener noreferrer">Book a Discovery Call</a>
       </div>      <div class="card" style="position:relative;overflow:hidden;">
@@ -274,6 +274,7 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
     <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" target="_blank" rel="noopener noreferrer" style="background:white;color:var(--nsag);padding:0.875rem 2.5rem;border-radius:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600;font-size:1rem;">Book a Discovery Call</a>
   </div>
 </section>
+</main>
 <footer>
   <div class="fi" style="grid-template-columns:1.5fr 1fr 2fr 1fr;">
     <div>
@@ -332,6 +333,6 @@ function openMobileNav(){document.getElementById('mobile-nav').classList.add('op
   </div>
   <div class="fbot">nsag-site.vercel.app · <a href="https://outlook.office.com/bookwithme/user/3ff7c8299177431a8fc2b099238c5e43@northeastern.edu?anonymous&ismsaljsauthenabled&ep=plink" style="color:rgba(255,255,255,0.8);" target="_blank" rel="noopener noreferrer">Book a Discovery Call</a></div>
 <p><a href="https://github.com/rn-collins/nsag-site" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></p></footer>
-<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true})}catch(e){}</script>
+<script>try{fetch('https://nsag-api.vercel.app/api/pageview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname}),keepalive:true}).catch(()=>{})}catch(e){}</script>
 </body>
 </html>
