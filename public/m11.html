@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medical Technology &amp; Evidence Standards · NSAG</title>
-<meta name="description" content="NSAG M11 — Medical Technology & Evidence Standards. An algorithm used for 200 million patients was producing systematic racial bias. The governance infrastructure to detect...">
+<meta name="description" content="An educational scope on clinical AI proxy targets, evaluation limits and ways to question automated outputs.">
 <link rel="canonical" href="https://nsag-site.vercel.app/m11">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234D45A8'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='600' fill='white' text-anchor='middle'>N</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +75,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .skip-nav{position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:var(--nsag);color:white;padding:0.5rem 1.25rem;border-radius:0 0 6px 6px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:600;z-index:9999;text-decoration:none;}.skip-nav:focus{top:0;}
 </style>
 <meta property="og:title" content="Medical Technology & Evidence Standards · NSAG">
-<meta property="og:description" content="NSAG M11 — Medical Technology & Evidence Standards. An algorithm used for 200 million patients was producing systematic racial bias. The governance infrastructure to detect...">
+<meta property="og:description" content="An educational scope on clinical AI proxy targets, evaluation limits and ways to question automated outputs.">
 <meta property="og:image" content="https://nsag-site.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -156,7 +156,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
       <span style="font-family:'Syne',sans-serif;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.75;">Healthcare & Clinical</span>
     </div>
     <h1 style="font-size:clamp(2rem,4vw,3.5rem);color:white;max-width:800px;margin-bottom:1.25rem;">Medical Technology & Evidence Standards</h1>
-    <p style="max-width:700px;opacity:0.87;font-size:1.05rem;">An algorithm used for 200 million patients was producing systematic racial bias. The governance infrastructure to detect it did not exist. Seven years later, most US hospitals still don't have that governance infrastructure.</p>
+    <p style="max-width:700px;opacity:0.87;font-size:1.05rem;">A care-management algorithm illustrates how a design choice can misrepresent health need. This module asks how institutions can detect and review such errors.</p>
     <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
       <a href="/assessment-status" target="_blank" rel="noopener noreferrer" style="background:white;color:#125143;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">View Assessment Status →</a>
       <a href="#evidence" style="border:1.5px solid rgba(255,255,255,0.5);color:white;padding:0.75rem 1.75rem;border-radius:4px;font-family:'Syne',sans-serif;font-weight:600;">See the Evidence</a>
@@ -168,7 +168,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   <div class="wrap" style="max-width:860px;">
     <div class="slabel">The Governance Problem</div>
     <h2>Why This Module Exists</h2>
-    <p style="font-size:1rem;color:var(--text);line-height:1.8;">Obermeyer et al. (2019) published in Science the defining case study in clinical AI governance: a commercial algorithm used for approximately 200 million US patients to identify high-risk candidates for care management used healthcare cost as a proxy for health need. Because structural barriers reduce Black patients' healthcare spending relative to white patients with equivalent illness, the algorithm systematically underestimated Black patients' needs. The verbatim governance finding: remedying the disparity would raise Black patients receiving extra help from 17.7% to 46.5%. The ASTP/ONC Data Brief No. 80 (Chang et al., 2025) documents that 71% of US hospitals now use EHR-integrated predictive AI while fewer than half evaluate all models for demographic bias.</p>
+    <p style="font-size:1rem;color:var(--text);line-height:1.8;">Obermeyer et al. (2019) found that Black patients were sicker than White patients at the same risk score in the commercial care-management algorithm they examined. The algorithm predicted health-care spending rather than health need. The authors estimated that correcting the disparity would increase Black representation in the group automatically referred for additional help from 17.7% to 46.5%, not an observed treatment outcome. The 2025 ASTP brief reports that 71% of responding U.S. non-federal acute-care hospitals reported using predictive AI integrated with their electronic health record in 2024. Among hospitals counted in the evaluation analysis, 57% reported evaluating all or most models for bias.</p>
   </div>
 </section>
 
@@ -184,7 +184,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
             <a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#125143;">DOI →</a>
           </div>
         </div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">~200 million patients. Remedying disparity: 17.7% → 46.5% Black patients receiving help. Algorithm used cost as proxy for need.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">Obermeyer et al. (2019) found that Black patients were sicker than White patients at the same risk score in the commercial care-management algorithm they examined. The algorithm predicted health-care spending rather than health need. The authors estimated that correcting the disparity would increase Black representation in the group automatically referred for additional help from 17.7% to 46.5%, not an observed treatment outcome.</p>
       </div>      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-left:4px solid #125143;">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap;">
           <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text);">Chang et al. (2025)</span>
@@ -193,7 +193,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
             <a href="https://www.healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#125143;">Source →</a>
           </div>
         </div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">71% of hospitals use EHR-integrated predictive AI. Fewer than half evaluate all models for bias. 74% have distributed accountability.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">The 2025 ASTP brief reports that 71% of responding U.S. non-federal acute-care hospitals reported using predictive AI integrated with their electronic health record in 2024. Among hospitals counted in the evaluation analysis, 57% reported evaluating all or most models for bias.</p>
       </div>      <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:1.25rem;border-left:4px solid #125143;">
         <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;gap:1rem;flex-wrap:wrap;">
           <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;color:var(--text);">Daneshjou et al. (2022)</span>
@@ -202,7 +202,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
             <a href="https://doi.org/10.1126/sciadv.abq6147" target="_blank" rel="noopener" style="font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;color:#125143;">DOI →</a>
           </div>
         </div>
-        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">AI dermatology tools underperform on darker-skin tones. Demographic performance disparities are systematic and recurring.</p>
+        <p style="font-size:0.9rem;color:var(--muted);line-height:1.6;">The authors evaluated selected dermatology models on a diverse set of clinical images and reported lower performance on darker skin tones in those tests. The findings do not establish performance of every dermatology model.</p>
       </div>    </div>
   </div>
 </section>
@@ -281,7 +281,7 @@ footer{background:#1C1B1F;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
   <div class="wrap" style="max-width:860px;">
     <div class="slabel" style="color:#125143;">Space Law Application</div>
     <h2 style="font-size:1.8rem;">Applied to Space and Extreme Environments</h2>
-    <p style="font-size:0.95rem;color:var(--text);line-height:1.8;margin-bottom:1rem;">Obermeyer et al. (2019) demonstrated that an AI algorithm used for 200 million patients was systematically producing racial bias because it used healthcare cost as a proxy for health need. The governance failure was post-adoption: no monitoring, no demographic impact assessment, no override protocol. In deep space, where communication delays make Earth-based clinical consultation impractical or impossible, the AI tools making autonomous clinical decision support recommendations become life-critical. The M11 governance dimensions &mdash; demographic impact assessment, human override protocols, post-adoption monitoring with suspension thresholds &mdash; function in space as mission safety infrastructure.</p>
+    <p style="font-size:0.95rem;color:var(--text);line-height:1.8;margin-bottom:1rem;">Obermeyer et al. illustrate how a care-management prediction can misrepresent health need when its target is spending. For autonomous care systems, NSAG proposes reviewing the purpose of each prediction, its training data and how someone can question or override an output.</p>
     <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
       <a href="/m14" style="display:inline-block;background:#125143;color:white;padding:0.6rem 1.25rem;border-radius:4px;font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:600;">M14: Space Governance &rarr;</a>
       <a href="/m15" style="display:inline-block;border:1.5px solid #125143;color:#125143;padding:0.6rem 1.25rem;border-radius:4px;font-family:'Syne',sans-serif;font-size:0.82rem;font-weight:600;">M15: Isolation &amp; Confinement &rarr;</a>
