@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Evidence Library · NSAG</title>
-<meta name="description" content="Primary peer-reviewed sources across all 15 NSAG governance modules. APA citations with DOI hyperlinks. Filterable by module and sector.">
+<meta name="description" content="Read cited research and official source notes for all 15 NSAG modules. Browse by topic or search the citation text.">
 <link rel="canonical" href="https://nsag-site.vercel.app/evidence">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%234D45A8'/><text x='16' y='23' font-family='serif' font-size='20' font-weight='600' fill='white' text-anchor='middle'>N</text></svg>">
 
@@ -77,11 +77,18 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 .ev-jump summary{cursor:pointer;font-weight:700;padding:.4rem}
 .ev-jump ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.2rem .8rem;list-style:none;margin:.4rem 0 .8rem;padding:0}
 .ev-jump li a{display:inline-block;padding:.25rem .4rem;text-decoration:underline;overflow-wrap:anywhere}
+#evidence-controls[hidden],.ev-section[hidden],[data-evidence-citation][hidden]{display:none}
+.ev-controls{margin:0 0 1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.ev-search-label{display:block;font-weight:700;margin-bottom:.25rem}
+.ev-search-hint,.ev-count{margin:.35rem 0 .75rem;color:var(--muted);font-size:.9rem}
+.ev-search-line{display:flex;align-items:stretch;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.ev-search-line input{flex:1 1 16rem;min-width:0;max-width:100%;padding:.65rem .8rem;font:inherit;color:var(--text);background:var(--white);border:1px solid var(--muted)}
+.ev-search-line button{padding:.6rem .85rem;border:1px solid var(--muted);background:var(--white);color:var(--nsag);font:inherit;cursor:pointer}
 .ev-section{scroll-margin-top:7rem}
 .ev-section:target{outline:2px solid var(--nsag);outline-offset:.25rem}
 </style>
 <meta property="og:title" content="Evidence Library · NSAG">
-<meta property="og:description" content="Primary peer-reviewed sources across all 15 NSAG governance modules. APA citations with DOI hyperlinks. Filterable by module and sector.">
+<meta property="og:description" content="Read cited research and official source notes for all 15 NSAG modules. Browse by topic or search the citation text.">
 <meta property="og:image" content="https://nsag-site.vercel.app/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -181,44 +188,54 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 <li><a href="#sources-m14">M14 · Space Governance and Interplanetary Jurisdiction</a></li>
 <li><a href="#sources-m15">M15 · Isolation, Confinement &amp; Extreme Environments</a></li>
     </ul></details>
-    <div role="group" aria-label="Filter source notes by topic" style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:2.5rem;">
-      <button onclick="filterEvidence('all',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--nsag);background:var(--nsag);color:white;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn active" aria-pressed="true">All Modules</button>
-      <button onclick="filterEvidence('legal',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Legal & Justice</button>
-      <button onclick="filterEvidence('healthcare',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Healthcare & Clinical</button>
-      <button onclick="filterEvidence('civic',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Civic & Built Environment</button>
-      <button onclick="filterEvidence('space',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Space & Extreme Environments</button>
-    </div>    <div class="ev-section" id="sources-m1" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
+    <div class="ev-controls" id="evidence-controls" hidden>
+      <label class="ev-search-label" for="citation-search">Search cited sources</label>
+      <p class="ev-search-hint" id="citation-search-hint">Look up an author, title, year or DOI. Search stays in this page and is not submitted.</p>
+      <div class="ev-search-line">
+        <input type="search" id="citation-search" autocomplete="off" spellcheck="false" aria-describedby="citation-search-hint">
+        <button type="button" id="citation-reset">Reset search and topics</button>
+      </div>
+      <div role="group" aria-label="Filter source notes by topic" style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <button type="button" onclick="filterEvidence('all',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--nsag);background:var(--nsag);color:white;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn active" aria-pressed="true">All Modules</button>
+      <button type="button" onclick="filterEvidence('legal',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Legal & Justice</button>
+      <button type="button" onclick="filterEvidence('healthcare',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Healthcare & Clinical</button>
+      <button type="button" onclick="filterEvidence('civic',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Civic & Built Environment</button>
+      <button type="button" onclick="filterEvidence('space',this)" style="padding:0.5rem 1.1rem;border-radius:0;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.78rem;cursor:pointer;" class="ev-btn" aria-pressed="false">Space & Extreme Environments</button>
+      </div>
+      <p class="ev-count" id="citation-count" role="status" aria-atomic="true"></p>
+    </div>
+    <div class="ev-section" id="sources-m1" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;">
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M1</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m1" style="color:var(--text);">Trauma-Informed Legal Space</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Landmark</span>
-            <a href="https://doi.org/10.1080/10926771.2020.1747128" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for McKenna, N. C., &amp; Holtfreter, K. (2021). Trauma-informed courts: A review and integration of justice perspectives and gender responsiveness. Journal of Aggression, Maltreatment &amp; Trauma, 30(4), 450–470. (opens in a new tab)" href="https://doi.org/10.1080/10926771.2020.1747128" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">McKenna, N. C., & Holtfreter, K. (2021). Trauma-informed courts: A review and integration of justice perspectives and gender responsiveness. <i>Journal of Aggression, Maltreatment & Trauma, 30</i>(4), 450–470.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">McKenna, N. C., & Holtfreter, K. (2021). Trauma-informed courts: A review and integration of justice perspectives and gender responsiveness. <i>Journal of Aggression, Maltreatment & Trauma, 30</i>(4), 450–470.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The review discusses trauma-informed courts and gender-responsive practice. It does not establish an adult prevalence estimate or a causal effect of court redesign on recidivism or PTSD.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Prevalence</span>
-            <a href="https://doi.org/10.3402/ejpt.v4i0.20274" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Dierkhising, C. B., Ko, S. J., Woods-Jaeger, B., Briggs, E. C., Lee, R., &amp; Pynoos, R. S. (2013). Trauma histories among justice-involved youth. European Journal of Psychotraumatology, 4, 20274. (opens in a new tab)" href="https://doi.org/10.3402/ejpt.v4i0.20274" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Dierkhising, C. B., Ko, S. J., Woods-Jaeger, B., Briggs, E. C., Lee, R., & Pynoos, R. S. (2013). Trauma histories among justice-involved youth. <i>European Journal of Psychotraumatology, 4</i>, 20274.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Dierkhising, C. B., Ko, S. J., Woods-Jaeger, B., Briggs, E. C., Lee, R., & Pynoos, R. S. (2013). Trauma histories among justice-involved youth. <i>European Journal of Psychotraumatology, 4</i>, 20274.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Dierkhising et al. (2013) examined trauma histories in a sample of justice-involved youth in the National Child Traumatic Stress Network. The sample does not establish national youth or adult prevalence.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational</span>
-            <a href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. American Journal of Preventive Medicine, 14(4), 245–258. (opens in a new tab)" href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many of the leading causes of death in adults. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In the original retrospective ACE survey, adverse childhood experiences were associated with adult health outcomes in a California health-plan population. The design does not establish causality or general population prevalence.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Government Report</span>
             <span title="SAMHSA withdrew this publication from its online library; cite by publication number." style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">HHS Pub. No. (SMA) 14-4884</span>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Substance Abuse and Mental Health Services Administration. (2014). <i>SAMHSA's Concept of Trauma and Guidance for a Trauma-Informed Approach</i> (HHS Publication No. SMA 14-4884). SAMHSA.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Substance Abuse and Mental Health Services Administration. (2014). <i>SAMHSA's Concept of Trauma and Guidance for a Trauma-Informed Approach</i> (HHS Publication No. SMA 14-4884). SAMHSA.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The Four R's (Realize, Recognize, Respond, Resist re-traumatization) and six key principles of trauma-informed practice. Foundational framework document.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m2" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
@@ -226,33 +243,33 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M2</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m2" style="color:var(--text);">AI Legal Navigation</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Landmark</span>
-            <a href="https://doi.org/10.1126/sciadv.aao5580" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Dressel, J., &amp; Farid, H. (2018). The accuracy, fairness, and limits of predicting recidivism. Science Advances, 4(1), eaao5580. (opens in a new tab)" href="https://doi.org/10.1126/sciadv.aao5580" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Dressel, J., & Farid, H. (2018). The accuracy, fairness, and limits of predicting recidivism. <i>Science Advances, 4</i>(1), eaao5580.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Dressel, J., & Farid, H. (2018). The accuracy, fairness, and limits of predicting recidivism. <i>Science Advances, 4</i>(1), eaao5580.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In this dataset, COMPAS accuracy was 65.2%, compared with 67.0% for aggregated lay predictions without race information. COMPAS false-positive rates were 40.4% for Black defendants and 25.4% for White defendants.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Structural Bias</span>
-            <a href="https://doi.org/10.1177/00491241231155883" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Berk, R. A., Kuchibhotla, A. K., &amp; Tchetgen Tchetgen, E. (2024). Improving fairness in criminal justice algorithmic risk assessments using optimal transport and conformal prediction sets. Sociological Methods &amp; Research, 53(4), 1629–1675. (opens in a new tab)" href="https://doi.org/10.1177/00491241231155883" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Berk, R. A., Kuchibhotla, A. K., & Tchetgen Tchetgen, E. (2024). Improving fairness in criminal justice algorithmic risk assessments using optimal transport and conformal prediction sets. <i>Sociological Methods & Research, 53</i>(4), 1629–1675.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Berk, R. A., Kuchibhotla, A. K., & Tchetgen Tchetgen, E. (2024). Improving fairness in criminal justice algorithmic risk assessments using optimal transport and conformal prediction sets. <i>Sociological Methods & Research, 53</i>(4), 1629–1675.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The authors evaluated a counterfactual adjustment in one metropolitan dataset and reported improvement on some group fairness measures. The study does not establish the fairness of any individual decision.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Formal Proof</span>
-            <a href="https://doi.org/10.1089/big.2016.0047" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Chouldechova, A. (2017). Fair prediction with disparate impact. Big Data, 5(2), 153–163. (opens in a new tab)" href="https://doi.org/10.1089/big.2016.0047" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Chouldechova, A. (2017). Fair prediction with disparate impact. <i>Big Data, 5</i>(2), 153–163.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Chouldechova, A. (2017). Fair prediction with disparate impact. <i>Big Data, 5</i>(2), 153–163.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Formal mathematical proof that calibration and equal false-positive rates cannot simultaneously hold when base rates differ across groups.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Replication</span>
-            <a href="https://doi.org/10.1126/sciadv.aaz0652" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Lin, Z. J., Jung, J., Goel, S., &amp; Skeem, J. (2020). The limits of human predictions of recidivism. Science Advances, 6(7), eaaz0652. (opens in a new tab)" href="https://doi.org/10.1126/sciadv.aaz0652" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lin, Z. J., Jung, J., Goel, S., & Skeem, J. (2020). The limits of human predictions of recidivism. <i>Science Advances, 6</i>(7), eaaz0652.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lin, Z. J., Jung, J., Goel, S., & Skeem, J. (2020). The limits of human predictions of recidivism. <i>Science Advances, 6</i>(7), eaaz0652.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Algorithms outperform untrained humans on 3 of 4 datasets. An important counterpoint for a complete understanding of the evidence base.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m3" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -260,26 +277,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M3</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m3" style="color:var(--text);">Psychedelic Harm Reduction Governance</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational Safety</span>
-            <a href="https://doi.org/10.1177/0269881108093587" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Johnson, M. W., Richards, W. A., &amp; Griffiths, R. R. (2008). Human hallucinogen research: Guidelines for safety. Journal of Psychopharmacology, 22(6), 603–620. (opens in a new tab)" href="https://doi.org/10.1177/0269881108093587" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Johnson, M. W., Richards, W. A., & Griffiths, R. R. (2008). Human hallucinogen research: Guidelines for safety. <i>Journal of Psychopharmacology, 22</i>(6), 603–620.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Johnson, M. W., Richards, W. A., & Griffiths, R. R. (2008). Human hallucinogen research: Guidelines for safety. <i>Journal of Psychopharmacology, 22</i>(6), 603–620.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The authors proposed safety guidelines for human hallucinogen research. The article does not establish that research safeguards are sufficient for other settings or outweigh pharmacological risks.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">RCT</span>
-            <a href="https://doi.org/10.1001/jamapsychiatry.2020.3285" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Davis, A. K., et al. (2021). Effects of psilocybin-assisted therapy on major depressive disorder. JAMA Psychiatry, 78(5), 481–489. (opens in a new tab)" href="https://doi.org/10.1001/jamapsychiatry.2020.3285" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Davis, A. K., et al. (2021). Effects of psilocybin-assisted therapy on major depressive disorder. <i>JAMA Psychiatry, 78</i>(5), 481–489.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Davis, A. K., et al. (2021). Effects of psilocybin-assisted therapy on major depressive disorder. <i>JAMA Psychiatry, 78</i>(5), 481–489.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In a small randomized trial with a delayed-treatment comparison, 17 of 24 evaluable adults (71%) had at least a 50% reduction in GRID-HAMD depression scores four weeks after the intervention. This was not a placebo-controlled response estimate.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">RCT</span>
-            <a href="https://doi.org/10.1056/NEJMoa2032994" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Carhart-Harris, R., et al. (2021). Trial of psilocybin versus escitalopram for depression. New England Journal of Medicine, 384(15), 1402–1411. (opens in a new tab)" href="https://doi.org/10.1056/NEJMoa2032994" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Carhart-Harris, R., et al. (2021). Trial of psilocybin versus escitalopram for depression. <i>New England Journal of Medicine, 384</i>(15), 1402–1411.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Carhart-Harris, R., et al. (2021). Trial of psilocybin versus escitalopram for depression. <i>New England Journal of Medicine, 384</i>(15), 1402–1411.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A six-week trial of 59 adults found no statistically significant difference on its primary depression outcome. No serious adverse events were observed in either trial group. A small trial does not establish general safety.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m4" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -287,26 +304,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M4</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m4" style="color:var(--text);">Cannabis Public Health Infrastructure</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Documentation Gap</span>
-            <a href="https://doi.org/10.1016/j.ypmed.2021.106798" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Sajdeya, R., Goodin, A. J., &amp; Tighe, P. J. (2021). Cannabis use assessment and documentation in healthcare. Preventive Medicine, 153, 106798. (opens in a new tab)" href="https://doi.org/10.1016/j.ypmed.2021.106798" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Sajdeya, R., Goodin, A. J., & Tighe, P. J. (2021). Cannabis use assessment and documentation in healthcare. <i>Preventive Medicine, 153</i>, 106798.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Sajdeya, R., Goodin, A. J., & Tighe, P. J. (2021). Cannabis use assessment and documentation in healthcare. <i>Preventive Medicine, 153</i>, 106798.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The authors examined ways cannabis use can be assessed and recorded in healthcare, including barriers to documentation.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Substitution Effect</span>
-            <a href="https://doi.org/10.1016/j.jpain.2016.03.002" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Boehnke, K. F., Litinas, E., &amp; Clauw, D. J. (2016). Medical cannabis use is associated with decreased opiate medication use. Journal of Pain, 17(6), 739–744. (opens in a new tab)" href="https://doi.org/10.1016/j.jpain.2016.03.002" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Boehnke, K. F., Litinas, E., & Clauw, D. J. (2016). Medical cannabis use is associated with decreased opiate medication use. <i>Journal of Pain, 17</i>(6), 739–744.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Boehnke, K. F., Litinas, E., & Clauw, D. J. (2016). Medical cannabis use is associated with decreased opiate medication use. <i>Journal of Pain, 17</i>(6), 739–744.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In a retrospective survey of medical cannabis dispensary customers with chronic pain, respondents reported lower opioid use. The study does not establish that cannabis caused the reduction or support a treatment recommendation.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Drug Interactions</span>
-            <a href="https://doi.org/10.1016/j.mayocp.2019.01.003" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for VanDolah, H. J., Bauer, B. A., &amp; Mauck, K. F. (2019). Clinicians&#x27; guide to cannabidiol and hemp oils. Mayo Clinic Proceedings, 94(9), 1840–1851. (opens in a new tab)" href="https://doi.org/10.1016/j.mayocp.2019.01.003" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">VanDolah, H. J., Bauer, B. A., & Mauck, K. F. (2019). Clinicians' guide to cannabidiol and hemp oils. <i>Mayo Clinic Proceedings, 94</i>(9), 1840–1851.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">VanDolah, H. J., Bauer, B. A., & Mauck, K. F. (2019). Clinicians' guide to cannabidiol and hemp oils. <i>Mayo Clinic Proceedings, 94</i>(9), 1840–1851.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">This review discusses cannabidiol products, including potential medication interactions. It does not establish the same risk across all cannabis products, doses or patients.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m5" tabindex="-1" data-sector="civic" style="margin-bottom:2.5rem;">
@@ -314,33 +331,33 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2E5A28;padding:0.3rem 0.7rem;border-radius:0;">M5</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m5" style="color:var(--text);">Biophilic Civic Infrastructure</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational Clinical</span>
-            <a href="https://doi.org/10.1126/science.6143402" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Ulrich, R. S. (1984). View through a window may influence recovery from surgery. Science, 224(4647), 420–421. (opens in a new tab)" href="https://doi.org/10.1126/science.6143402" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S. (1984). View through a window may influence recovery from surgery. <i>Science, 224</i>(4647), 420–421.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S. (1984). View through a window may influence recovery from surgery. <i>Science, 224</i>(4647), 420–421.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In a retrospective study at one hospital, 23 gallbladder surgery patients with a view of nature had shorter stays, fewer negative nurse notes and used fewer potent analgesics than 23 matched patients with a brick-wall view. Matching did not establish causation.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Stress Recovery Theory</span>
-            <a href="https://doi.org/10.1016/S0272-4944(05)80184-7" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Ulrich, R. S. (1991). Stress recovery during exposure to natural and urban environments. Journal of Environmental Psychology, 11(3), 201–230. (opens in a new tab)" href="https://doi.org/10.1016/S0272-4944(05)80184-7" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S. (1991). Stress recovery during exposure to natural and urban environments. <i>Journal of Environmental Psychology, 11</i>(3), 201–230.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S. (1991). Stress recovery during exposure to natural and urban environments. <i>Journal of Environmental Psychology, 11</i>(3), 201–230.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The experiment compared recovery responses to viewing natural and urban scenes following a stressor. It does not establish a long-term clinical intervention effect.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Systematic Review</span>
-            <a href="https://doi.org/10.3389/fbuil.2024.1467692" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Al Khatib, I., Samara, F., &amp; Ndiaye, M. (2024). A systematic review of the impact of therapeutical biophilic design. Frontiers in Built Environment, 10, 1467692. (opens in a new tab)" href="https://doi.org/10.3389/fbuil.2024.1467692" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Al Khatib, I., Samara, F., & Ndiaye, M. (2024). A systematic review of the impact of therapeutical biophilic design. <i>Frontiers in Built Environment, 10</i>, 1467692.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Al Khatib, I., Samara, F., & Ndiaye, M. (2024). A systematic review of the impact of therapeutical biophilic design. <i>Frontiers in Built Environment, 10</i>, 1467692.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The review describes a range of healthcare outcomes studied in relation to biophilic design. Results depend on the design and setting of the included studies.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Equity/RCT</span>
-            <a href="https://doi.org/10.1371/journal.pone.0192921" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Razani, N., et al. (2018). Effect of park prescriptions with and without group visits to parks on stress reduction. PLOS ONE, 13(2), e0192921. (opens in a new tab)" href="https://doi.org/10.1371/journal.pone.0192921" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Razani, N., et al. (2018). Effect of park prescriptions with and without group visits to parks on stress reduction. <i>PLOS ONE, 13</i>(2), e0192921.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Razani, N., et al. (2018). Effect of park prescriptions with and without group visits to parks on stress reduction. <i>PLOS ONE, 13</i>(2), e0192921.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A small randomized study compared two forms of a park prescription program. It did not compare a park prescription with no prescription.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m6" tabindex="-1" data-sector="legal" style="margin-bottom:2.5rem;">
@@ -348,26 +365,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#1E3651;padding:0.3rem 0.7rem;border-radius:0;">M6</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m6" style="color:var(--text);">Ethical Civic Sponsorship</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Landmark</span>
-            <a href="https://doi.org/10.1007/s10551-012-1250-5" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Fooks, G., Gilmore, A., Collin, J., Holden, C., &amp; Lee, K. (2013). The limits of corporate social responsibility. Journal of Business Ethics, 112(2), 283–299. (opens in a new tab)" href="https://doi.org/10.1007/s10551-012-1250-5" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Fooks, G., Gilmore, A., Collin, J., Holden, C., & Lee, K. (2013). The limits of corporate social responsibility. <i>Journal of Business Ethics, 112</i>(2), 283–299.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Fooks, G., Gilmore, A., Collin, J., Holden, C., & Lee, K. (2013). The limits of corporate social responsibility. <i>Journal of Business Ethics, 112</i>(2), 283–299.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Three-stage CSR neutralization model using British American Tobacco internal documents. Civic institutions become participants in neutralization strategies regardless of intent.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Systematic Review</span>
-            <a href="https://doi.org/10.2105/AJPH.2018.304677" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Fabbri, A., Lai, A., Grundy, Q., &amp; Bero, L. A. (2018). The influence of industry sponsorship on the research agenda. American Journal of Public Health, 108(11), e9–e16. (opens in a new tab)" href="https://doi.org/10.2105/AJPH.2018.304677" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Fabbri, A., Lai, A., Grundy, Q., & Bero, L. A. (2018). The influence of industry sponsorship on the research agenda. <i>American Journal of Public Health, 108</i>(11), e9–e16.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Fabbri, A., Lai, A., Grundy, Q., & Bero, L. A. (2018). The influence of industry sponsorship on the research agenda. <i>American Journal of Public Health, 108</i>(11), e9–e16.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Scoping review of 36 articles. Industry sponsorship consistently drives research agendas away from public-health-relevant questions.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1E3651;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1E3651;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Cochrane Review</span>
-            <a href="https://doi.org/10.1002/14651858.MR000033.pub3" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., &amp; Bero, L. (2017). Industry sponsorship and research outcome. Cochrane Database of Systematic Reviews, 2, MR000033. (opens in a new tab)" href="https://doi.org/10.1002/14651858.MR000033.pub3" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., & Bero, L. (2017). Industry sponsorship and research outcome. <i>Cochrane Database of Systematic Reviews, 2</i>, MR000033.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lundh, A., Lexchin, J., Mintzes, B., Schroll, J. B., & Bero, L. (2017). Industry sponsorship and research outcome. <i>Cochrane Database of Systematic Reviews, 2</i>, MR000033.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Cochrane systematic review. Industry-sponsored drug and device studies more likely to have favorable outcomes and conclusions.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m7" tabindex="-1" data-sector="civic" style="margin-bottom:2.5rem;">
@@ -375,26 +392,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2E5A28;padding:0.3rem 0.7rem;border-radius:0;">M7</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m7" style="color:var(--text);">Conscious Cities</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Landmark Review</span>
-            <a href="https://doi.org/10.1093/jurban/jtg063" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Evans, G. W. (2003). The built environment and mental health. Journal of Urban Health, 80(4), 536–555. (opens in a new tab)" href="https://doi.org/10.1093/jurban/jtg063" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Evans, G. W. (2003). The built environment and mental health. <i>Journal of Urban Health, 80</i>(4), 536–555.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Evans, G. W. (2003). The built environment and mental health. <i>Journal of Urban Health, 80</i>(4), 536–555.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A review of evidence connecting features of the built environment and mental health. The underlying studies vary in design and do not establish one causal effect across settings.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Large Cohort</span>
-            <a href="https://doi.org/10.1016/S2542-5196(18)30051-2" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Sarkar, C., Webster, C., &amp; Gallacher, J. (2018). Residential greenness and prevalence of major depressive disorders. The Lancet Planetary Health, 2(4), e162–e173. (opens in a new tab)" href="https://doi.org/10.1016/S2542-5196(18)30051-2" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Sarkar, C., Webster, C., & Gallacher, J. (2018). Residential greenness and prevalence of major depressive disorders. <i>The Lancet Planetary Health, 2</i>(4), e162–e173.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Sarkar, C., Webster, C., & Gallacher, J. (2018). Residential greenness and prevalence of major depressive disorders. <i>The Lancet Planetary Health, 2</i>(4), e162–e173.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In a cross-sectional UK Biobank analysis of 94,879 adults, greater residential greenness was associated with lower odds of major depressive disorder. The association was stronger in some groups, including residents of lower socioeconomic status neighborhoods. The design does not establish causality.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Physiology</span>
-            <a href="https://doi.org/10.1093/eurheartj/ehu030" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Münzel, T., Gori, T., Babisch, W., &amp; Basner, M. (2014). Cardiovascular effects of environmental noise exposure. European Heart Journal, 35(13), 829–836. (opens in a new tab)" href="https://doi.org/10.1093/eurheartj/ehu030" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Münzel, T., Gori, T., Babisch, W., & Basner, M. (2014). Cardiovascular effects of environmental noise exposure. <i>European Heart Journal, 35</i>(13), 829–836.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Münzel, T., Gori, T., Babisch, W., & Basner, M. (2014). Cardiovascular effects of environmental noise exposure. <i>European Heart Journal, 35</i>(13), 829–836.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The review discusses links between environmental noise and cardiovascular outcomes, including possible pathways through disrupted sleep and stress responses.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m8" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -402,26 +419,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M8</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m8" style="color:var(--text);">Burnout Recovery Infrastructure</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational</span>
-            <a href="https://doi.org/10.1146/annurev.psych.52.1.397" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Maslach, C., Schaufeli, W. B., &amp; Leiter, M. P. (2001). Job burnout. Annual Review of Psychology, 52, 397–422. (opens in a new tab)" href="https://doi.org/10.1146/annurev.psych.52.1.397" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Maslach, C., Schaufeli, W. B., & Leiter, M. P. (2001). Job burnout. <i>Annual Review of Psychology, 52</i>, 397–422.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Maslach, C., Schaufeli, W. B., & Leiter, M. P. (2001). Job burnout. <i>Annual Review of Psychology, 52</i>, 397–422.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Three burnout dimensions; six person-job mismatch domains: workload, control, reward, community, fairness, values. Foundational framework for organizational intervention.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Meta-Analysis</span>
-            <a href="https://doi.org/10.1186/s12909-024-06195-3" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Kiratipaisarl, W., Surawattanasakul, V., &amp; Sirikul, W. (2024). Individual and organizational interventions to reduce burnout in resident physicians. BMC Medical Education, 24. (opens in a new tab)" href="https://doi.org/10.1186/s12909-024-06195-3" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kiratipaisarl, W., Surawattanasakul, V., & Sirikul, W. (2024). Individual and organizational interventions to reduce burnout in resident physicians. <i>BMC Medical Education, 24</i>.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kiratipaisarl, W., Surawattanasakul, V., & Sirikul, W. (2024). Individual and organizational interventions to reduce burnout in resident physicians. <i>BMC Medical Education, 24</i>.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A 2024 meta-analysis of 33 resident-physician studies found small pooled effects on two burnout dimensions for individual interventions and no statistically significant pooled association for organizational interventions. The authors found substantial risk of bias.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Digital Burden</span>
-            <a href="https://doi.org/10.1093/jamia/ocaa301" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Thomas Craig, K. J., et al. (2021). The burden of the digital environment. Journal of the American Medical Informatics Association, 28(5), 985–997. (opens in a new tab)" href="https://doi.org/10.1093/jamia/ocaa301" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Thomas Craig, K. J., et al. (2021). The burden of the digital environment. <i>Journal of the American Medical Informatics Association, 28</i>(5), 985–997.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Thomas Craig, K. J., et al. (2021). The burden of the digital environment. <i>Journal of the American Medical Informatics Association, 28</i>(5), 985–997.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A review of 38 studies reported that 68% found improvements in burnout or related measures after organization-directed efforts addressing the digital work environment. Measures and designs varied.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m9" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -429,33 +446,33 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M9</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m9" style="color:var(--text);">Cannabis Healthcare Visibility</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Gap Statistic [VERIFIED]</span>
-            <a href="https://doi.org/10.1001/jamanetworkopen.2022.11677" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Lapham, G. T., et al. (2022). Comparison of medical cannabis use reported on a confidential survey vs documented in the EHR. JAMA Network Open, 5(5), e2211677. (opens in a new tab)" href="https://doi.org/10.1001/jamanetworkopen.2022.11677" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lapham, G. T., et al. (2022). Comparison of medical cannabis use reported on a confidential survey vs documented in the EHR. <i>JAMA Network Open, 5</i>(5), e2211677.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Lapham, G. T., et al. (2022). Comparison of medical cannabis use reported on a confidential survey vs documented in the EHR. <i>JAMA Network Open, 5</i>(5), e2211677.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In a 2022 study of 1,688 eligible Kaiser Permanente Washington primary-care patients, weighted estimates were 35.1% for past-year medical use inferred from reported reasons and 4.8% for medical use documented in the electronic health record. These were distinct measures, not a test for current drug exposure.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Disparities [CORRECTED]</span>
-            <a href="https://doi.org/10.1038/s41746-023-00885-w" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Tavabi, N., et al. (2023). Disparities in cannabis use and documentation in EHRs. npj Digital Medicine, 6(1), 138. (opens in a new tab)" href="https://doi.org/10.1038/s41746-023-00885-w" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Tavabi, N., et al. (2023). Disparities in cannabis use and documentation in EHRs. <i>npj Digital Medicine, 6</i>(1), 138.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Tavabi, N., et al. (2023). Disparities in cannabis use and documentation in EHRs. <i>npj Digital Medicine, 6</i>(1), 138.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A retrospective analysis of 370,087 patients at Boston Children’s Hospital orthopedic and sports medicine clinics found demographic and neighborhood differences in recorded cannabis use. The records could not independently establish actual use or the cause of documentation differences.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Barriers</span>
-            <a href="https://doi.org/10.1016/j.ypmed.2021.106798" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Sajdeya, R., Goodin, A. J., &amp; Tighe, P. J. (2021). Cannabis use assessment and documentation in healthcare. Preventive Medicine, 153, 106798. (opens in a new tab)" href="https://doi.org/10.1016/j.ypmed.2021.106798" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Sajdeya, R., Goodin, A. J., & Tighe, P. J. (2021). Cannabis use assessment and documentation in healthcare. <i>Preventive Medicine, 153</i>, 106798.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Sajdeya, R., Goodin, A. J., & Tighe, P. J. (2021). Cannabis use assessment and documentation in healthcare. <i>Preventive Medicine, 153</i>, 106798.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The authors examine barriers to assessing and documenting cannabis use. That does not establish why any particular patient record is incomplete.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">EHR Infrastructure</span>
-            <a href="https://doi.org/10.2196/65957" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Beiler, D., et al. (2024). Medical marijuana documentation practices in patient EHRs. JMIR Formative Research, 8(1), e65957. (opens in a new tab)" href="https://doi.org/10.2196/65957" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Beiler, D., et al. (2024). Medical marijuana documentation practices in patient EHRs. <i>JMIR Formative Research, 8</i>(1), e65957.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Beiler, D., et al. (2024). Medical marijuana documentation practices in patient EHRs. <i>JMIR Formative Research, 8</i>(1), e65957.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Within one six-field electronic record template, completion ranged from 93.6% for certifying condition to 30.8% for dosage. These are two fields in the same template, not a comparison with unstructured documentation.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m10" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -463,26 +480,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M10</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m10" style="color:var(--text);">Healthcare Built Environment</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">600-Study Review</span>
-            <a href="https://doi.org/10.1177/193758670800100306" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Ulrich, R. S., Zimring, C., Zhu, X., et al. (2008). A review of the research literature on evidence-based healthcare design. HERD: Health Environments Research &amp; Design Journal, 1(3), 61–125. (opens in a new tab)" href="https://doi.org/10.1177/193758670800100306" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S., Zimring, C., Zhu, X., et al. (2008). A review of the research literature on evidence-based healthcare design. <i>HERD: Health Environments Research & Design Journal, 1</i>(3), 61–125.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S., Zimring, C., Zhu, X., et al. (2008). A review of the research literature on evidence-based healthcare design. <i>HERD: Health Environments Research & Design Journal, 1</i>(3), 61–125.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Ulrich et al. (2008) reviewed research on hospital design, including room occupancy, sound, light and wayfinding. The review informs questions for facilities teams. It does not establish one universal noise threshold or infection reduction for every setting.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Biophilic</span>
-            <a href="https://doi.org/10.3389/fbuil.2024.1467692" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Al Khatib, I., Samara, F., &amp; Ndiaye, M. (2024). Systematic review of therapeutical biophilic design. Frontiers in Built Environment, 10, 1467692. (opens in a new tab)" href="https://doi.org/10.3389/fbuil.2024.1467692" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Al Khatib, I., Samara, F., & Ndiaye, M. (2024). Systematic review of therapeutical biophilic design. <i>Frontiers in Built Environment, 10</i>, 1467692.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Al Khatib, I., Samara, F., & Ndiaye, M. (2024). Systematic review of therapeutical biophilic design. <i>Frontiers in Built Environment, 10</i>, 1467692.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The review summarizes a range of reported health and wellbeing outcomes. It does not establish a uniform effect on mortality, length of stay or pain.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Noise Physiology</span>
-            <a href="https://doi.org/10.1093/eurheartj/ehu030" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Münzel, T., Gori, T., Babisch, W., &amp; Basner, M. (2014). Cardiovascular effects of environmental noise. European Heart Journal, 35(13), 829–836. (opens in a new tab)" href="https://doi.org/10.1093/eurheartj/ehu030" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Münzel, T., Gori, T., Babisch, W., & Basner, M. (2014). Cardiovascular effects of environmental noise. <i>European Heart Journal, 35</i>(13), 829–836.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Münzel, T., Gori, T., Babisch, W., & Basner, M. (2014). Cardiovascular effects of environmental noise. <i>European Heart Journal, 35</i>(13), 829–836.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">A review of evidence on cardiovascular outcomes and environmental noise, not a source for one mandatory sound limit across healthcare and confined settings.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m11" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -490,33 +507,33 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M11</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m11" style="color:var(--text);">Medical Technology & Evidence Standards</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Landmark [Verbatim]</span>
-            <a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. Science, 366(6464), 447–453. (opens in a new tab)" href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <i>Science, 366</i>(6464), 447–453.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Obermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <i>Science, 366</i>(6464), 447–453.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Obermeyer et al. (2019) found that Black patients were sicker than White patients at the same risk score in the commercial care-management algorithm they examined. The algorithm predicted health-care spending rather than health need. The authors estimated that correcting the disparity would increase Black representation in the group automatically referred for additional help from 17.7% to 46.5%, not an observed treatment outcome.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Current Data [CORRECTED]</span>
-            <a href="https://www.healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source →</a>
+            <a aria-label="Source for Chang, W., Owusu-Mensah, P., Everson, J., &amp; Richwine, C. (2025). Hospital trends in the use, evaluation, and governance of predictive AI, 2023–2024 (ASTP/ONC Data Brief No. 80). HHS. (opens in a new tab)" href="https://www.healthit.gov/data/data-briefs/hospital-trends-use-evaluation-and-governance-predictive-ai-2023-2024" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Chang, W., Owusu-Mensah, P., Everson, J., & Richwine, C. (2025). <i>Hospital trends in the use, evaluation, and governance of predictive AI, 2023–2024</i> (ASTP/ONC Data Brief No. 80). HHS.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Chang, W., Owusu-Mensah, P., Everson, J., & Richwine, C. (2025). <i>Hospital trends in the use, evaluation, and governance of predictive AI, 2023–2024</i> (ASTP/ONC Data Brief No. 80). HHS.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The 2025 ASTP brief reports that 71% of responding U.S. non-federal acute-care hospitals reported using predictive AI integrated with their electronic health record in 2024. Among hospitals counted in the evaluation analysis, 57% reported evaluating all or most models for bias.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Anti-Racist Governance</span>
-            <a href="https://doi.org/10.3389/fdgth.2025.1492736" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Fields, C. T., et al. (2025). Governance for anti-racist AI in healthcare. Frontiers in Digital Health, 7, 1492736. (opens in a new tab)" href="https://doi.org/10.3389/fdgth.2025.1492736" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Fields, C. T., et al. (2025). Governance for anti-racist AI in healthcare. <i>Frontiers in Digital Health, 7</i>, 1492736.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Fields, C. T., et al. (2025). Governance for anti-racist AI in healthcare. <i>Frontiers in Digital Health, 7</i>, 1492736.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The authors discuss limitations of common approaches to analyzing fairness in health AI and propose directions for governance.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Cross-Context</span>
-            <a href="https://doi.org/10.1126/sciadv.abq6147" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Daneshjou, R., et al. (2022). Disparities in dermatology AI performance. Science Advances, 8(31), eabq6147. (opens in a new tab)" href="https://doi.org/10.1126/sciadv.abq6147" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Daneshjou, R., et al. (2022). Disparities in dermatology AI performance. <i>Science Advances, 8</i>(31), eabq6147.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Daneshjou, R., et al. (2022). Disparities in dermatology AI performance. <i>Science Advances, 8</i>(31), eabq6147.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">AI dermatology tools underperform on darker-skin tones. Demographic performance disparities are systematic across contexts.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m12" tabindex="-1" data-sector="civic" style="margin-bottom:2.5rem;">
@@ -524,33 +541,33 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#2E5A28;padding:0.3rem 0.7rem;border-radius:0;">M12</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m12" style="color:var(--text);">Nervous-System-Aware Education Systems</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational</span>
-            <a href="https://doi.org/10.1111/j.1751-228X.2007.00004.x" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Immordino-Yang, M. H., &amp; Damasio, A. (2007). We feel, therefore we learn. Mind, Brain, and Education, 1(1), 3–10. (opens in a new tab)" href="https://doi.org/10.1111/j.1751-228X.2007.00004.x" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Immordino-Yang, M. H., & Damasio, A. (2007). We feel, therefore we learn. <i>Mind, Brain, and Education, 1</i>(1), 3–10.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Immordino-Yang, M. H., & Damasio, A. (2007). We feel, therefore we learn. <i>Mind, Brain, and Education, 1</i>(1), 3–10.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Immordino-Yang and Damasio (2007) reviewed how emotion relates to attention, learning, judgment and memory. They did not establish that students under stress lose access to brain systems needed for learning.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Classroom Design [Verbatim]</span>
-            <a href="https://doi.org/10.1016/j.buildenv.2015.02.013" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Barrett, P., Davies, F., Zhang, Y., &amp; Barrett, L. (2015). The impact of classroom design on pupils&#x27; learning. Building and Environment, 89, 118–133. (opens in a new tab)" href="https://doi.org/10.1016/j.buildenv.2015.02.013" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Barrett, P., Davies, F., Zhang, Y., & Barrett, L. (2015). The impact of classroom design on pupils' learning. <i>Building and Environment, 89</i>, 118–133.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Barrett, P., Davies, F., Zhang, Y., & Barrett, L. (2015). The impact of classroom design on pupils' learning. <i>Building and Environment, 89</i>, 118–133.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">In an observational study of 3,766 pupils in 153 classrooms across 27 UK primary schools, seven design features accounted for 16% of the variation in learning progress in the authors’ model. This is not a universal effect size or a finding about one change in isolation.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Neural Development</span>
-            <a href="https://doi.org/10.1080/10888691.2017.1398649" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Cantor, P., Osher, D., Berg, J., Steyer, L., &amp; Rose, T. (2019). Malleability, plasticity, and individuality. Applied Developmental Science, 23(4), 307–337. (opens in a new tab)" href="https://doi.org/10.1080/10888691.2017.1398649" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Cantor, P., Osher, D., Berg, J., Steyer, L., & Rose, T. (2019). Malleability, plasticity, and individuality. <i>Applied Developmental Science, 23</i>(4), 307–337.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Cantor, P., Osher, D., Berg, J., Steyer, L., & Rose, T. (2019). Malleability, plasticity, and individuality. <i>Applied Developmental Science, 23</i>(4), 307–337.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">This research synthesis discusses how experience relates to development. It does not establish long-term effects for a particular school policy.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2E5A28;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2E5A28;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">ACEs</span>
-            <a href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many causes of death in adults. American Journal of Preventive Medicine, 14(4), 245–258. (opens in a new tab)" href="https://doi.org/10.1016/S0749-3797(98)00017-8" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many causes of death in adults. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Felitti, V. J., et al. (1998). Relationship of childhood abuse and household dysfunction to many causes of death in adults. <i>American Journal of Preventive Medicine, 14</i>(4), 245–258.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The ACE survey found graded associations between reported childhood adversity and adult health outcomes. It cannot establish the effects of a classroom design or policy.</p>
         </div>      </div>
     </div>    <div class="ev-section" id="sources-m13" tabindex="-1" data-sector="healthcare" style="margin-bottom:2.5rem;">
@@ -558,26 +575,26 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:white;background:#125143;padding:0.3rem 0.7rem;border-radius:0;">M13</span>
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m13" style="color:var(--text);">Traditional & CAM Governance</a></h2>
       </div>
-      <div style="display:grid;gap:0.75rem;">        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+      <div style="display:grid;gap:0.75rem;">        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">WHO 2025</span>
-            <a href="https://doi.org/10.1089/jicm.2024.0837" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Steel, A., et al. (2025). Integration of TCIM in the institutionalization of evidence-informed decision-making: WHO meeting report. Journal of Integrative and Complementary Medicine, 31(4), 388–394. (opens in a new tab)" href="https://doi.org/10.1089/jicm.2024.0837" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Steel, A., et al. (2025). Integration of TCIM in the institutionalization of evidence-informed decision-making: WHO meeting report. <i>Journal of Integrative and Complementary Medicine, 31</i>(4), 388–394.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Steel, A., et al. (2025). Integration of TCIM in the institutionalization of evidence-informed decision-making: WHO meeting report. <i>Journal of Integrative and Complementary Medicine, 31</i>(4), 388–394.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">WHO Bangkok 2024. The primary barrier is the absence of governance infrastructure to evaluate and integrate TCIM evidence.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">lāʻau lapaʻau [DOI]</span>
-            <a href="https://doi.org/10.3389/fpubh.2022.787215" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
+            <a aria-label="DOI for Kawakami, K. L., et al. (2022). The lives of Native Hawaiian elders and their experiences with healthcare. Frontiers in Public Health, 10, 787215. (opens in a new tab)" href="https://doi.org/10.3389/fpubh.2022.787215" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kawakami, K. L., et al. (2022). The lives of Native Hawaiian elders and their experiences with healthcare. <i>Frontiers in Public Health, 10</i>, 787215.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kawakami, K. L., et al. (2022). The lives of Native Hawaiian elders and their experiences with healthcare. <i>Frontiers in Public Health, 10</i>, 787215.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">lāʻau lapaʻau as a living practice among Native Hawaiian elders. Specific institutional governance implications for Hawaiian health systems.</p>
-        </div>        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
+        </div>        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #125143;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#125143;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Evidence Framework</span>
-            <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3068720/" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source →</a>
+            <a aria-label="Source for Tabish, S. A. (2008). Complementary and alternative healthcare: Is it evidence-based? International Journal of Health Sciences, 2(1), V–IX. PMID: 21475465. (opens in a new tab)" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3068720/" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source →</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Tabish, S. A. (2008). Complementary and alternative healthcare: Is it evidence-based? <i>International Journal of Health Sciences, 2</i>(1), V–IX. PMID: 21475465.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Tabish, S. A. (2008). Complementary and alternative healthcare: Is it evidence-based? <i>International Journal of Health Sciences, 2</i>(1), V–IX. PMID: 21475465.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">RCT frameworks cannot adequately evaluate individualized, relationship-based, meaning-embedded CAM modalities. Foundation for multi-epistemic evidence integration.</p>
         </div>      </div>
     </div>  </div>
@@ -593,36 +610,36 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m14" style="color:var(--text);">Space Governance and Interplanetary Jurisdiction</a></h2>
       </div>
       <div style="display:grid;gap:0.75rem;">
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1D2951;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational Treaty</span>
-            <a href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
+            <a aria-label="Source for Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies (1967). 610 U.N.T.S. 205. (opens in a new tab)" href="https://www.unoosa.org/oosa/en/ourwork/spacelaw/treaties/outerspacetreaty.html" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies (1967). <i>610 U.N.T.S. 205.</i></p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Treaty on Principles Governing the Activities of States in the Exploration and Use of Outer Space, including the Moon and Other Celestial Bodies (1967). <i>610 U.N.T.S. 205.</i></p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Articles V and VI address assistance to astronauts and state responsibility for national activities. They do not specify a detailed onboard procedure for disputed medical decisions or complaints.</p>
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1D2951;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Bilateral Framework</span>
-            <a href="https://www.nasa.gov/artemis-accords/" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
+            <a aria-label="Source for National Aeronautics and Space Administration. (2020). The Artemis Accords: Principles for Cooperation in the Civil Exploration and Use of the Moon, Mars, Comets, and Asteroids for Peaceful Purposes. NASA. (opens in a new tab)" href="https://www.nasa.gov/artemis-accords/" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">National Aeronautics and Space Administration. (2020). <i>The Artemis Accords: Principles for Cooperation in the Civil Exploration and Use of the Moon, Mars, Comets, and Asteroids for Peaceful Purposes.</i> NASA.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">National Aeronautics and Space Administration. (2020). <i>The Artemis Accords: Principles for Cooperation in the Civil Exploration and Use of the Moon, Mars, Comets, and Asteroids for Peaceful Purposes.</i> NASA.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">The Accords set out cooperation principles among their signatories. They are not a comprehensive account of the laws and mission rules that may apply.</p>
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1D2951;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Systematic Review</span>
-            <a href="https://doi.org/10.1007/978-1-4020-6770-9" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
+            <a aria-label="DOI for Kanas, N., &amp; Manzey, D. (2008). Space Psychology and Psychiatry (2nd ed.). Springer/Praxis. (opens in a new tab)" href="https://doi.org/10.1007/978-1-4020-6770-9" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kanas, N., &amp; Manzey, D. (2008). <i>Space Psychology and Psychiatry</i> (2nd ed.). Springer/Praxis.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kanas, N., &amp; Manzey, D. (2008). <i>Space Psychology and Psychiatry</i> (2nd ed.). Springer/Praxis.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Kanas and Manzey (2008) discuss behavioral and communication challenges in spaceflight. NSAG uses those topics to ask about crew autonomy and escalation. The book is not a test of those arrangements or proof that they prevent harm.</p>
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #1D2951;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#1D2951;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">NASA Technical Report</span>
-            <a href="https://ntrs.nasa.gov/citations/20100026549" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
+            <a aria-label="Source for Stuster, J. (2010). Behavioral Issues Associated with Long-Duration Space Expeditions: Review and Analysis of Astronaut Journals. NASA TM-2010-216130. (opens in a new tab)" href="https://ntrs.nasa.gov/citations/20100026549" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Stuster, J. (2010). <i>Behavioral Issues Associated with Long-Duration Space Expeditions: Review and Analysis of Astronaut Journals.</i> NASA TM-2010-216130.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Stuster, J. (2010). <i>Behavioral Issues Associated with Long-Duration Space Expeditions: Review and Analysis of Astronaut Journals.</i> NASA TM-2010-216130.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Stuster (2010) analyzed journals kept by astronauts on six-month International Space Station expeditions. The report examined topics including work, outside communication and crew interaction. It did not compare governance interventions across analog environments or rank universal predictors of behavioral health.</p>
         </div>
       </div>
@@ -635,36 +652,36 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
         <h2 style="font-size:1.1rem;color:var(--text);margin:0;"><a href="/m15" style="color:var(--text);">Isolation, Confinement, and Extreme Environment Governance</a></h2>
       </div>
       <div style="display:grid;gap:0.75rem;">
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2B4066;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Foundational</span>
-            <a href="https://ntrs.nasa.gov/citations/20100026549" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
+            <a aria-label="Source for Stuster, J. (2010). Behavioral Issues Associated with Long-Duration Space Expeditions. NASA TM-2010-216130. (opens in a new tab)" href="https://ntrs.nasa.gov/citations/20100026549" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">Source &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Stuster, J. (2010). <i>Behavioral Issues Associated with Long-Duration Space Expeditions.</i> NASA TM-2010-216130.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Stuster, J. (2010). <i>Behavioral Issues Associated with Long-Duration Space Expeditions.</i> NASA TM-2010-216130.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Stuster (2010) analyzed journals kept by astronauts on six-month International Space Station expeditions. The report examined topics including work, outside communication and crew interaction. It did not compare governance interventions across analog environments or rank universal predictors of behavioral health.</p>
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2B4066;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Systematic Review</span>
-            <a href="https://doi.org/10.1007/978-1-4020-6770-9" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
+            <a aria-label="DOI for Kanas, N., &amp; Manzey, D. (2008). Space Psychology and Psychiatry (2nd ed.). Springer/Praxis. (opens in a new tab)" href="https://doi.org/10.1007/978-1-4020-6770-9" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kanas, N., &amp; Manzey, D. (2008). <i>Space Psychology and Psychiatry</i> (2nd ed.). Springer/Praxis.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Kanas, N., &amp; Manzey, D. (2008). <i>Space Psychology and Psychiatry</i> (2nd ed.). Springer/Praxis.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Kanas and Manzey (2008) discuss behavioral and communication challenges in spaceflight. NSAG uses those topics to ask about crew autonomy and escalation. The book is not a test of those arrangements or proof that they prevent harm.</p>
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2B4066;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Organizational Governance</span>
-            <a href="https://doi.org/10.1146/annurev.psych.52.1.397" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
+            <a aria-label="DOI for Maslach, C., Schaufeli, W. B., &amp; Leiter, M. P. (2001). Job burnout. Annual Review of Psychology, 52, 397–422. (opens in a new tab)" href="https://doi.org/10.1146/annurev.psych.52.1.397" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Maslach, C., Schaufeli, W. B., &amp; Leiter, M. P. (2001). Job burnout. <i>Annual Review of Psychology, 52,</i> 397&ndash;422.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Maslach, C., Schaufeli, W. B., &amp; Leiter, M. P. (2001). Job burnout. <i>Annual Review of Psychology, 52,</i> 397&ndash;422.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Occupational burnout research offers work-design questions. Applying those questions to confined environments is an NSAG hypothesis.</p>
         </div>
-        <div style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
+        <div data-evidence-citation style="background:var(--white);border:1px solid var(--border);border-radius:0;padding:1rem 1.25rem;border-left:3px solid #2B4066;">
           <div style="display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:0.4rem;">
             <span style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:#2B4066;background:rgba(0,0,0,0.04);padding:0.15rem 0.5rem;border-radius:0;white-space:nowrap;">Built Environment</span>
-            <a href="https://doi.org/10.1177/193758670800100306" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
+            <a aria-label="DOI for Ulrich, R. S., Zimring, C., Zhu, X., DuBose, J., Seo, H.-B., Choi, Y.-S., Quan, X., &amp; Joseph, A. (2008). A review of the research literature on evidence-based healthcare design. HERD: Health Environments Research &amp; Design Journal, 1(3), 61–125. (opens in a new tab)" href="https://doi.org/10.1177/193758670800100306" target="_blank" rel="noopener" style="font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.72rem;color:var(--nsag);white-space:nowrap;">DOI &rarr;</a>
           </div>
-          <p style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S., Zimring, C., Zhu, X., DuBose, J., Seo, H.-B., Choi, Y.-S., Quan, X., &amp; Joseph, A. (2008). A review of the research literature on evidence-based healthcare design. <i>HERD: Health Environments Research &amp; Design Journal, 1</i>(3), 61&ndash;125.</p>
+          <p data-citation-text style="font-size:0.85rem;color:var(--text);margin-bottom:0.4rem;line-height:1.5;">Ulrich, R. S., Zimring, C., Zhu, X., DuBose, J., Seo, H.-B., Choi, Y.-S., Quan, X., &amp; Joseph, A. (2008). A review of the research literature on evidence-based healthcare design. <i>HERD: Health Environments Research &amp; Design Journal, 1</i>(3), 61&ndash;125.</p>
           <p style="font-size:0.82rem;color:var(--muted);line-height:1.5;font-style:italic;">Ulrich et al. (2008) reviewed research on hospital design, including room occupancy, sound, light and wayfinding. The review informs questions for facilities teams. It does not establish one universal noise threshold or infection reduction for every setting. A confined habitat is a different setting.</p>
         </div>
       </div>
@@ -685,28 +702,73 @@ footer{background:#14161A;color:rgba(255,255,255,0.8);padding:3.5rem 0;font-size
 </section>
 
 <script>
+const evidenceControls = document.getElementById('evidence-controls');
+const citationSearch = document.getElementById('citation-search');
+const citationCount = document.getElementById('citation-count');
+const normalizeCitation = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const evidenceGroups = Array.from(document.querySelectorAll('.ev-section'), group => ({
+  group,
+  cards: Array.from(group.querySelectorAll('[data-evidence-citation]'), card => ({
+    card,
+    searchable: normalizeCitation([
+      card.querySelector('[data-citation-text]').textContent,
+      ...Array.from(card.querySelectorAll('a[href]'), link => link.getAttribute('href'))
+    ].join(' '))
+  }))
+}));
+const evidenceButtons = Array.from(evidenceControls.querySelectorAll('.ev-btn'));
+let evidenceSector = 'all';
+
+function updateCitations() {
+  const terms = normalizeCitation(citationSearch.value).trim().split(/\s+/).filter(Boolean);
+  let resultCount = 0;
+  let moduleCount = 0;
+  evidenceGroups.forEach(({group, cards}) => {
+    const inSector = evidenceSector === 'all' || group.dataset.sector === evidenceSector;
+    let visibleSources = 0;
+    cards.forEach(({card, searchable}) => {
+      card.hidden = !inSector || !terms.every(term => searchable.includes(term));
+      if (!card.hidden) visibleSources += 1;
+    });
+    group.hidden = visibleSources === 0;
+    resultCount += visibleSources;
+    if (visibleSources) moduleCount += 1;
+  });
+  const message = resultCount
+    ? resultCount + (resultCount === 1 ? ' citation' : ' citations') + ' across ' + moduleCount + (moduleCount === 1 ? ' module.' : ' modules.')
+    : 'No citations match. Try fewer words or reset search and topics.';
+  if (citationCount.textContent !== message) citationCount.textContent = message;
+}
 function filterEvidence(sector, btn) {
-  document.querySelectorAll('.ev-btn').forEach(b => {
+  evidenceSector = sector;
+  evidenceButtons.forEach(b => {
     const chosen = b === btn;
+    b.classList.toggle('active', chosen);
     b.setAttribute('aria-pressed', String(chosen));
     b.style.background = chosen ? 'var(--nsag)' : 'transparent';
     b.style.color = chosen ? 'white' : 'var(--muted)';
     b.style.borderColor = chosen ? 'var(--nsag)' : 'var(--border)';
   });
-  document.querySelectorAll('.ev-section').forEach(group => {
-    group.style.display = (sector === 'all' || group.dataset.sector === sector) ? '' : 'none';
-  });
+  updateCitations();
+}
+function restoreEvidenceLibrary() {
+  citationSearch.value = '';
+  filterEvidence('all', evidenceButtons[0]);
 }
 function revealEvidenceTarget(hash) {
   if (!/^#sources-m(?:[1-9]|1[0-5])$/.test(hash)) return null;
   const target = document.getElementById(hash.slice(1));
-  if (!target) return null;
-  if (target.style.display === 'none') {
-    filterEvidence('all', document.querySelector('.ev-btn'));
+  if (target && (citationSearch.value.trim() || evidenceSector !== 'all')) {
+    restoreEvidenceLibrary();
     return target;
   }
   return null;
 }
+citationSearch.addEventListener('input', updateCitations);
+document.getElementById('citation-reset').addEventListener('click', () => {
+  restoreEvidenceLibrary();
+  citationSearch.focus();
+});
 document.querySelector('.ev-jump').addEventListener('click', event => {
   const link = event.target.closest('a[href^="#sources-m"]');
   if (link) revealEvidenceTarget(link.hash);
@@ -718,6 +780,8 @@ window.addEventListener('hashchange', () => {
     target.scrollIntoView();
   }
 });
+updateCitations();
+evidenceControls.hidden = false;
 </script>
 </main>
 <footer>
